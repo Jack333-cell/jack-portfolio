@@ -1,0 +1,45 @@
+{
+  "sample_uptake_mL_per_min": 0.309,
+  "dwell_time_us": 100.0,
+  "dead_time_ns": 35.0,
+  "reference_material": {
+    "mean_diameter_nm": 60.0,
+    "sd_diameter_nm": 2.4
+  },
+  "gold_density_g_per_cm3": 19.32,
+  "runs": [
+    {
+      "file": "runs/ionic_0.00ugL.csv",
+      "kind": "ionic_standard",
+      "dissolved_Au_ug_per_L": 0.0
+    },
+    {
+      "file": "runs/ionic_0.25ugL.csv",
+      "kind": "ionic_standard",
+      "dissolved_Au_ug_per_L": 0.25
+    },
+    {
+      "file": "runs/ionic_0.50ugL.csv",
+      "kind": "ionic_standard",
+      "dissolved_Au_ug_per_L": 0.5
+    },
+    {
+      "file": "runs/ionic_1.00ugL.csv",
+      "kind": "ionic_standard",
+      "dissolved_Au_ug_per_L": 1.0
+    },
+    {
+      "file": "runs/ionic_2.00ugL.csv",
+      "kind": "ionic_standard",
+      "dissolved_Au_ug_per_L": 2.0
+    },
+    {
+      "file": "runs/reference.csv",
+      "kind": "reference"
+    },
+    {
+      "file": "runs/sample.csv",
+      "kind": "sample"
+    }
+  ]
+}

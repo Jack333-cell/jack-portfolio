@@ -1,0 +1,7 @@
+run_file,kind,buffer
+runs/B_phosphate.csv,blank,phosphate
+runs/T_phosphate.csv,titration,phosphate
+runs/B_HEPES.csv,blank,HEPES
+runs/T_HEPES.csv,titration,HEPES
+runs/B_Tris.csv,blank,Tris
+runs/T_Tris.csv,titration,Tris

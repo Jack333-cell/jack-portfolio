@@ -1,0 +1,46 @@
+##TITLE= Parameter file, prep2/10
+##JCAMPDX= 5.0
+##DATATYPE= Parameter Values
+##ORIGIN= Bruker BioSpin GmbH
+##OWNER= qc-lab
+##$AQ_mod= 3
+##$BF1= 400.13
+##$BYTORDA= 0
+##$D= (0..63)
+0 10 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+##$DE= 6.5
+##$DECIM= 8
+##$DIGMOD= 1
+##$DS= 4
+##$DSPFVS= 23
+##$DTYPA= 0
+##$GRPDLY= 68
+##$NC= 0
+##$NS= 64
+##$NUC1= <1H>
+##$O1= 2470.803
+##$P= (0..63)
+0 11.85 23.7 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+##$PULPROG= <zg>
+##$RG= 101
+##$SFO1= 400.1324708
+##$SOLVENT= <DMSO>
+##$SW= 20.5524
+##$SW_h= 8223.684
+##$TD= 65536
+##$TE= 298.0
+##END=

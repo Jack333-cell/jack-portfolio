@@ -1,0 +1,36 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "turing/hydrogel-probe-tracking"
+description = "Determine the two diffusion coefficients and the fast-state fraction of a fluorescent probe in a hydrogel from raw sCMOS single-molecule tracking movies, a dark series, a gain map and focus series of immobilised probe, and deliver a program that repeats the analysis on further recordings."
+version = "1.0"
+keywords = ["single-particle tracking", "single-molecule fluorescence", "diffusion", "hydrogel", "sCMOS", "localization microscopy", "jump-distance analysis"]
+
+[metadata]
+domain = "physical-sciences"
+category = "chemistry"
+subcategory = "physical chemistry: single-molecule diffusion in polymer networks"
+reward_type = "binary"
+source = "Written by PhD annotators"
+public_overlap = "none"
+
+[environment]
+network_mode = "public"
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[verifier]
+timeout_sec = 4500
+network_mode = "no-network"
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096

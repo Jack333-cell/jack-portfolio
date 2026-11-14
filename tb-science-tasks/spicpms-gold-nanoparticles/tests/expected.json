@@ -1,0 +1,29 @@
+{
+  "truth": {
+    "shipped": {
+      "number_concentration_per_mL": 5812852616.034073,
+      "median_diameter_nm": 37.6760093834901,
+      "dissolved_Au_ug_per_L": 245.84334878224715
+    },
+    "H1": {
+      "number_concentration_per_mL": 3958860148.6736827,
+      "median_diameter_nm": 37.410930023134455,
+      "dissolved_Au_ug_per_L": 395.51948182149675
+    },
+    "H2": {
+      "number_concentration_per_mL": 5534931319.654348,
+      "median_diameter_nm": 36.955644615428746,
+      "dissolved_Au_ug_per_L": 177.16511634146707
+    },
+    "H3": {
+      "number_concentration_per_mL": 3102468964.902051,
+      "median_diameter_nm": 37.27801783167747,
+      "dissolved_Au_ug_per_L": 373.6493418536118
+    }
+  },
+  "tolerance": {
+    "conc_rel": 0.04,
+    "median_rel": 0.015,
+    "dissolved_rel": 0.03
+  }
+}

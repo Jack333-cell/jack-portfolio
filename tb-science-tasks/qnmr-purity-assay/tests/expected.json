@@ -1,0 +1,6 @@
+{
+  "paracetamol_mass_fraction_pct": {"value": 98.21, "abs_tol": 0.05},
+  "chloroacetanilide_mass_fraction_pct": {"value": 0.318, "abs_tol": 0.014},
+  "aminophenol_mass_fraction_pct": {"value": 0.146, "abs_tol": 0.008},
+  "acetic_acid_mass_fraction_pct": {"value": 0.212, "abs_tol": 0.010}
+}

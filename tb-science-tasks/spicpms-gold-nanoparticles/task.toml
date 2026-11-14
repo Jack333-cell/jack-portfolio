@@ -1,0 +1,37 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "turing/spicpms-gold-nanoparticles"
+description = "From raw dwell-by-dwell single-particle ICP-MS records of gold (ionic standards, a reference nanoparticle suspension and a concentrated sample), determine the particle number concentration, the median particle diameter and the dissolved gold concentration of the sample, and deliver a program that does the same for further measurement days."
+version = "1.0"
+keywords = ["single-particle ICP-MS", "nanoparticles", "transport efficiency", "particle coincidence", "detector dead time", "dissolved background", "forward modelling"]
+
+[metadata]
+domain = "physical-sciences"
+category = "chemistry"
+subcategory = "analytical chemistry: single-particle ICP-MS"
+reward_type = "binary"
+source = "original"
+public_overlap = "none"
+
+[environment]
+build_timeout_sec = 1800
+network_mode = "public"
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[verifier]
+timeout_sec = 4200
+network_mode = "no-network"
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096

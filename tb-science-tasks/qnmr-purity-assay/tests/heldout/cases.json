@@ -1,0 +1,5 @@
+{
+  "H1": {"seed": 8411, "truth": {"paracetamol": 99.12, "chloroacetanilide": 0.214, "aminophenol": 0.0, "acetic_acid": 0.087, "D1": 20.0, "T1_IS": 2.95}},
+  "H2": {"seed": 8412, "truth": {"paracetamol": 97.46, "chloroacetanilide": 0.402, "aminophenol": 0.231, "acetic_acid": 0.305, "D1": 7.0, "T1_IS": 2.71}},
+  "H3": {"seed": 8413, "truth": {"paracetamol": 98.73, "chloroacetanilide": 0.163, "aminophenol": 0.094, "acetic_acid": 0.158, "D1": 12.0, "T1_IS": 3.37}}
+}

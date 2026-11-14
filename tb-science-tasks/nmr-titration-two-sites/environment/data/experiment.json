@@ -1,0 +1,122 @@
+{
+  "temperature_K": 298.0,
+  "h1_larmor_MHz": 600.13,
+  "n15_larmor_MHz": 60.8124,
+  "axes": {
+    "h1_ppm": {
+      "start_ppm": 6.8,
+      "end_ppm": 9.8,
+      "points": 400
+    },
+    "n15_ppm": {
+      "start_ppm": 104.0,
+      "end_ppm": 134.0,
+      "points": 360
+    }
+  },
+  "initial_volume_uL": 500.0,
+  "initial_protein_uM": 300.0,
+  "ligand_stock_uM": 25000.0,
+  "assignments": [
+    {
+      "residue": "R1",
+      "free_h1_shift_ppm": 8.467,
+      "free_n15_shift_ppm": 120.93
+    },
+    {
+      "residue": "R2",
+      "free_h1_shift_ppm": 8.424,
+      "free_n15_shift_ppm": 120.62
+    },
+    {
+      "residue": "R3",
+      "free_h1_shift_ppm": 8.199,
+      "free_n15_shift_ppm": 118.28
+    },
+    {
+      "residue": "R4",
+      "free_h1_shift_ppm": 7.951,
+      "free_n15_shift_ppm": 115.57
+    },
+    {
+      "residue": "R5",
+      "free_h1_shift_ppm": 7.882,
+      "free_n15_shift_ppm": 115.24
+    },
+    {
+      "residue": "R6",
+      "free_h1_shift_ppm": 8.092,
+      "free_n15_shift_ppm": 122.82
+    },
+    {
+      "residue": "R7",
+      "free_h1_shift_ppm": 8.952,
+      "free_n15_shift_ppm": 124.06
+    },
+    {
+      "residue": "R8",
+      "free_h1_shift_ppm": 9.119,
+      "free_n15_shift_ppm": 126.34
+    },
+    {
+      "residue": "R9",
+      "free_h1_shift_ppm": 9.052,
+      "free_n15_shift_ppm": 126.03
+    },
+    {
+      "residue": "R10",
+      "free_h1_shift_ppm": 7.703,
+      "free_n15_shift_ppm": 113.07
+    },
+    {
+      "residue": "R11",
+      "free_h1_shift_ppm": 8.055,
+      "free_n15_shift_ppm": 122.87
+    },
+    {
+      "residue": "R12",
+      "free_h1_shift_ppm": 7.448,
+      "free_n15_shift_ppm": 108.9
+    },
+    {
+      "residue": "R13",
+      "free_h1_shift_ppm": 7.502,
+      "free_n15_shift_ppm": 111.03
+    },
+    {
+      "residue": "R14",
+      "free_h1_shift_ppm": 7.616,
+      "free_n15_shift_ppm": 110.36
+    },
+    {
+      "residue": "R15",
+      "free_h1_shift_ppm": 8.335,
+      "free_n15_shift_ppm": 116.71
+    },
+    {
+      "residue": "R16",
+      "free_h1_shift_ppm": 8.314,
+      "free_n15_shift_ppm": 127.41
+    },
+    {
+      "residue": "R17",
+      "free_h1_shift_ppm": 8.775,
+      "free_n15_shift_ppm": 129.12
+    },
+    {
+      "residue": "R18",
+      "free_h1_shift_ppm": 8.342,
+      "free_n15_shift_ppm": 127.31
+    },
+    {
+      "residue": "R19",
+      "free_h1_shift_ppm": 9.401,
+      "free_n15_shift_ppm": 131.24
+    },
+    {
+      "residue": "R20",
+      "free_h1_shift_ppm": 9.335,
+      "free_n15_shift_ppm": 130.88
+    }
+  ]
+}

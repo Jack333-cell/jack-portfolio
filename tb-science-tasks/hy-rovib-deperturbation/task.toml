@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = ["/app/results.json"]
+
+[task]
+name = "turing/hy-rovib-deperturbation"
+version = "1.0.0"
+authors = [{ name = "Jack Odoyo Otieno", email = "otienojack06@gmail.com" }]
+description = "Extract rovibrational constants up to v = 3, the isotopic fraction and the temperature of a hot two-isotopologue diatomic from uncalibrated, contaminated IR spectra containing cold and hot bands."
+keywords = ["physics", "molecular-spectroscopy", "rovibrational", "hot-bands", "isotope-scaling", "curve-fitting"]
+
+[metadata]
+domain = "physical-sciences"
+category = "physics"
+subcategory = "molecular spectroscopy (rovibrational analysis)"
+source = "Written by PhD annotators"
+public_overlap = "none"
+reward_type = "binary"
+
+[environment]
+build_timeout_sec = 900
+network_mode = "public"
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[verifier]
+timeout_sec = 300.0
+network_mode = "no-network"
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048

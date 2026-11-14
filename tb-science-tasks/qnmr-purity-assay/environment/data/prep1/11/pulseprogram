@@ -1,0 +1,10 @@
+;t1ir
+;inversion recovery: d1 - 180 - vd - 90 - acquire
+1 ze
+2 d1
+  p2 ph1
+  vd
+  p1 ph2
+  go=2 ph31
+  wr #0 if #0 ivd lo to 1 times td1
+exit

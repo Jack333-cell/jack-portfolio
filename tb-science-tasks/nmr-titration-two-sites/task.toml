@@ -1,0 +1,38 @@
+schema_version = "1.4"
+
+# Artifacts: files uploaded from the agent container to the verifier container.
+artifacts = ["/root/results/binding_sites.json"]
+
+[task]
+name = "turing/nmr-titration-two-sites"
+description = "From raw 1H-15N HSQC titration planes of a crowded spectrum with overlapping peaks, impurity peaks, plane-dependent baselines and intermediate exchange, find which residues of a protein report on ligand binding, how many independent binding sites there are and which residues report on each, and determine each site's Kd, koff and the per-residue 1H and 15N shift changes."
+version = "1.0.0"
+keywords = ["nmr", "hsqc", "ligand-titration", "lineshape-analysis", "chemical-exchange", "bloch-mcconnell", "binding-sites", "model-selection"]
+
+[metadata]
+domain = "physical-sciences"
+category = "chemistry"
+subcategory = "nmr-spectroscopy"
+reward_type = "binary"
+source = "Written by PhD annotators"
+public_overlap = "None"
+
+[verifier]
+timeout_sec = 600
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[environment]
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "public"

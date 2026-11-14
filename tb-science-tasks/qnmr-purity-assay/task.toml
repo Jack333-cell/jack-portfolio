@@ -1,0 +1,36 @@
+schema_version = "1.4"
+artifacts = ["/app/output/results.json", "/app/output/analyze.py"]
+
+[task]
+name = "turing/qnmr-purity-assay"
+description = "From raw Bruker 1H qNMR data (three weighed preparations with a maleic acid internal standard and an inversion-recovery series), determine the mass fractions of paracetamol, 4'-chloroacetanilide, 4-aminophenol and acetic acid in a paracetamol lot, and deliver an analysis program that does the same for further lots."
+version = "1.0.0"
+keywords = ["qnmr", "quantitative-nmr", "internal-standard", "purity-assay", "relaxation", "lineshape-fitting", "pharmaceutical-analysis"]
+
+[metadata]
+domain = "physical-sciences"
+category = "chemistry"
+subcategory = "analytical-chemistry"
+reward_type = "binary"
+source = "Written by PhD annotators"
+public_overlap = "None"
+
+[verifier]
+timeout_sec = 4000
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[environment]
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "public"

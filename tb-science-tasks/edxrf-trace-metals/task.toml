@@ -1,0 +1,37 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "turing/edxrf-trace-metals"
+description = "Quantify trace V, Co, As and Pb on PM2.5 filters from raw energy-dispersive XRF spectra (silicon drift detector), using thin-film standards, substrate blanks and a drift monitor, and deliver a program that does the same for unseen analysis sequences."
+version = "1.0"
+keywords = ["x-ray fluorescence", "EDXRF", "aerosol", "trace metals", "spectral deconvolution", "pulse pile-up", "detector response", "quantitative analysis"]
+
+[metadata]
+domain = "physical-sciences"
+category = "chemistry"
+subcategory = "analytical X-ray spectrometry"
+reward_type = "binary"
+source = "original"
+public_overlap = "none"
+
+[environment]
+build_timeout_sec = 1800
+network_mode = "public"
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[verifier]
+timeout_sec = 5400
+network_mode = "no-network"
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096
