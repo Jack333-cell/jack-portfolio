@@ -1,0 +1,9 @@
+name: mg_assembly_binning
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - megahit=1.2.9
+  - metabat2=2.17
+  - checkm-genome=1.2.3
+  - gtdbtk=2.4.0

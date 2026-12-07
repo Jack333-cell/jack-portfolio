@@ -1,0 +1,254 @@
+# =============================================================
+# Phase 1 Pipeline — Gut Metagenome Processing
+# QC -> Assembly -> Binning -> Taxonomy -> Gene Prediction -> Annotation
+#
+# Usage:
+#   snakemake --cores 16 --use-conda -p
+#
+# See README.md for setup instructions, database downloads, and links.
+# =============================================================
+
+import pandas as pd
+
+configfile: "config.yaml"
+
+samples_df = pd.read_csv(config["samples_tsv"], sep="\t")
+SAMPLES = samples_df["sample"].tolist()
+
+RAW = config["raw_reads_dir"]
+OUT = config["outdir"]
+THREADS = config["threads"]
+
+rule all:
+    input:
+        expand(f"{OUT}/qc/{{sample}}_fastqc_trimmed.html", sample=SAMPLES),
+        expand(f"{OUT}/assembly/{{sample}}/final.contigs.fa", sample=SAMPLES),
+        expand(f"{OUT}/binning/{{sample}}/checkm_results.tsv", sample=SAMPLES),
+        expand(f"{OUT}/taxonomy/{{sample}}/gtdbtk_summary.tsv", sample=SAMPLES),
+        expand(f"{OUT}/annotation/{{sample}}/eggnog_annotations.tsv", sample=SAMPLES),
+        f"{OUT}/summary/pipeline_summary_table.tsv"
+
+# -------------------------------------------------------------
+# STEP 4: Quality control (FastQC + Trimmomatic)
+# -------------------------------------------------------------
+rule fastqc_raw:
+    input:
+        r1 = f"{RAW}/{{sample}}_1.fastq.gz",
+        r2 = f"{RAW}/{{sample}}_2.fastq.gz"
+    output:
+        directory(f"{OUT}/qc/raw/{{sample}}")
+    conda: "envs/qc.yaml"
+    threads: THREADS
+    shell:
+        "mkdir -p {output} && "
+        "fastqc -t {threads} -o {output} {input.r1} {input.r2}"
+
+rule trimmomatic:
+    input:
+        r1 = f"{RAW}/{{sample}}_1.fastq.gz",
+        r2 = f"{RAW}/{{sample}}_2.fastq.gz"
+    output:
+        r1_paired = f"{OUT}/qc/trimmed/{{sample}}_1.paired.fastq.gz",
+        r1_unpaired = f"{OUT}/qc/trimmed/{{sample}}_1.unpaired.fastq.gz",
+        r2_paired = f"{OUT}/qc/trimmed/{{sample}}_2.paired.fastq.gz",
+        r2_unpaired = f"{OUT}/qc/trimmed/{{sample}}_2.unpaired.fastq.gz",
+        log = f"{OUT}/qc/trimmed/{{sample}}_trim.log"
+    params:
+        adapter = config["trimmomatic"]["adapter_file"],
+        leading = config["trimmomatic"]["leading"],
+        trailing = config["trimmomatic"]["trailing"],
+        slidingwindow = config["trimmomatic"]["slidingwindow"],
+        minlen = config["trimmomatic"]["minlen"]
+    conda: "envs/qc.yaml"
+    threads: THREADS
+    shell:
+        "trimmomatic PE -threads {threads} -phred33 "
+        "{input.r1} {input.r2} "
+        "{output.r1_paired} {output.r1_unpaired} "
+        "{output.r2_paired} {output.r2_unpaired} "
+        "ILLUMINACLIP:{params.adapter}:2:30:10 "
+        "LEADING:{params.leading} TRAILING:{params.trailing} "
+        "SLIDINGWINDOW:{params.slidingwindow} MINLEN:{params.minlen} "
+        "2> {output.log}"
+
+rule fastqc_trimmed:
+    input:
+        r1 = f"{OUT}/qc/trimmed/{{sample}}_1.paired.fastq.gz",
+        r2 = f"{OUT}/qc/trimmed/{{sample}}_2.paired.fastq.gz"
+    output:
+        html = f"{OUT}/qc/{{sample}}_fastqc_trimmed.html"
+    params:
+        outdir = f"{OUT}/qc/trimmed_fastqc/{{sample}}"
+    conda: "envs/qc.yaml"
+    threads: THREADS
+    shell:
+        "mkdir -p {params.outdir} && "
+        "fastqc -t {threads} -o {params.outdir} {input.r1} {input.r2} && "
+        "touch {output.html}  # placeholder marker; real report is in params.outdir"
+
+# NOTE-DOWN CHECKPOINT: after this rule, open the FastQC HTML reports in
+# results/qc/trimmed_fastqc/{sample}/ and log % reads retained + adapter
+# content before/after into your lab notebook (see README "What to log").
+
+# -------------------------------------------------------------
+# STEP 5: Assembly (MEGAHIT)
+# -------------------------------------------------------------
+rule megahit_assembly:
+    input:
+        r1 = f"{OUT}/qc/trimmed/{{sample}}_1.paired.fastq.gz",
+        r2 = f"{OUT}/qc/trimmed/{{sample}}_2.paired.fastq.gz"
+    output:
+        contigs = f"{OUT}/assembly/{{sample}}/final.contigs.fa"
+    params:
+        outdir = f"{OUT}/assembly/{{sample}}_tmp",
+        preset = config["megahit"]["preset"],
+        min_len = config["megahit"]["min_contig_len"]
+    conda: "envs/assembly_binning.yaml"
+    threads: THREADS
+    shell:
+        "rm -rf {params.outdir} && "
+        "megahit -1 {input.r1} -2 {input.r2} "
+        "--presets {params.preset} "
+        "--min-contig-len {params.min_len} "
+        "-t {threads} -o {params.outdir} && "
+        "mkdir -p $(dirname {output.contigs}) && "
+        "cp {params.outdir}/final.contigs.fa {output.contigs} && "
+        "cp {params.outdir}/log {output.contigs}.assembly.log"
+
+# NOTE-DOWN CHECKPOINT: log N50, total contigs, largest contig, and total
+# assembly length from {output.contigs}.assembly.log into your notebook.
+
+# -------------------------------------------------------------
+# STEP 6: Binning (MetaBAT2) + Quality (CheckM)
+# -------------------------------------------------------------
+rule bwa_index_and_map:
+    # Coverage information is required by MetaBAT2 for binning.
+    input:
+        contigs = f"{OUT}/assembly/{{sample}}/final.contigs.fa",
+        r1 = f"{OUT}/qc/trimmed/{{sample}}_1.paired.fastq.gz",
+        r2 = f"{OUT}/qc/trimmed/{{sample}}_2.paired.fastq.gz"
+    output:
+        bam = f"{OUT}/binning/{{sample}}/reads.sorted.bam"
+    conda: "envs/assembly_binning.yaml"
+    threads: THREADS
+    shell:
+        "mkdir -p $(dirname {output.bam}) && "
+        "bwa index {input.contigs} && "
+        "bwa mem -t {threads} {input.contigs} {input.r1} {input.r2} | "
+        "samtools sort -@ {threads} -o {output.bam} - && "
+        "samtools index {output.bam}"
+
+rule metabat2_binning:
+    input:
+        contigs = f"{OUT}/assembly/{{sample}}/final.contigs.fa",
+        bam = f"{OUT}/binning/{{sample}}/reads.sorted.bam"
+    output:
+        depth = f"{OUT}/binning/{{sample}}/depth.txt",
+        bins_dir = directory(f"{OUT}/binning/{{sample}}/bins")
+    params:
+        min_len = config["binning"]["min_contig_len_for_binning"]
+    conda: "envs/assembly_binning.yaml"
+    threads: THREADS
+    shell:
+        "jgi_summarize_bam_contig_depths --outputDepth {output.depth} {input.bam} && "
+        "mkdir -p {output.bins_dir} && "
+        "metabat2 -i {input.contigs} -a {output.depth} "
+        "-o {output.bins_dir}/bin -m {params.min_len} -t {threads}"
+
+rule checkm_quality:
+    input:
+        bins_dir = f"{OUT}/binning/{{sample}}/bins"
+    output:
+        report = f"{OUT}/binning/{{sample}}/checkm_results.tsv"
+    conda: "envs/assembly_binning.yaml"
+    threads: THREADS
+    shell:
+        "checkm lineage_wf -x fa -t {threads} "
+        "{input.bins_dir} {input.bins_dir}_checkm_wf "
+        "--tab_table -f {output.report}"
+
+# NOTE-DOWN CHECKPOINT: from checkm_results.tsv, log completeness % and
+# contamination % per bin. Keep only bins >90% complete, <5% contamination
+# as high-quality MAGs going into Phase 2.
+
+# -------------------------------------------------------------
+# STEP 7: Taxonomic classification (GTDB-Tk)
+# -------------------------------------------------------------
+rule gtdbtk_classify:
+    input:
+        bins_dir = f"{OUT}/binning/{{sample}}/bins"
+    output:
+        summary = f"{OUT}/taxonomy/{{sample}}/gtdbtk_summary.tsv"
+    params:
+        db_path = config["gtdbtk"]["db_path"],
+        outdir = f"{OUT}/taxonomy/{{sample}}"
+    conda: "envs/assembly_binning.yaml"
+    threads: THREADS
+    shell:
+        "export GTDBTK_DATA_PATH={params.db_path} && "
+        "gtdbtk classify_wf --genome_dir {input.bins_dir} "
+        "--out_dir {params.outdir} -x fa --cpus {threads} && "
+        "cp {params.outdir}/gtdbtk.bac120.summary.tsv {output.summary} "
+        "2>/dev/null || touch {output.summary}"
+
+# NOTE-DOWN CHECKPOINT: log taxonomy assigned per MAG. Flag any MAG that
+# fails to classify cleanly at genus/species level — these are candidate
+# "novel lineage" MAGs worth a mention in your discussion chapter.
+
+# -------------------------------------------------------------
+# STEP 8: Gene prediction (Prodigal) + Functional annotation (eggNOG-mapper)
+# -------------------------------------------------------------
+rule prodigal_predict:
+    input:
+        bins_dir = f"{OUT}/binning/{{sample}}/bins"
+    output:
+        faa = f"{OUT}/annotation/{{sample}}/all_bins_proteins.faa"
+    conda: "envs/annotation.yaml"
+    shell:
+        "mkdir -p $(dirname {output.faa}) && "
+        "for f in {input.bins_dir}/*.fa; do "
+        "  prodigal -i $f -a ${{f%.fa}}.faa -p meta -q; "
+        "done && "
+        "cat {input.bins_dir}/*.faa > {output.faa}"
+
+rule eggnog_annotate:
+    input:
+        faa = f"{OUT}/annotation/{{sample}}/all_bins_proteins.faa"
+    output:
+        annotations = f"{OUT}/annotation/{{sample}}/eggnog_annotations.tsv"
+    params:
+        db_dir = config["databases"]["kegg_or_eggnog_db"],
+        outprefix = f"{OUT}/annotation/{{sample}}/eggnog"
+    conda: "envs/annotation.yaml"
+    threads: THREADS
+    shell:
+        "emapper.py -i {input.faa} --itype proteins "
+        "--data_dir {params.db_dir} -o {params.outprefix} "
+        "--cpu {threads} --override && "
+        "cp {params.outprefix}.emapper.annotations {output.annotations}"
+
+# NOTE-DOWN CHECKPOINT: log total genes predicted (grep -c '>' on the .faa
+# file) and % annotated vs "hypothetical protein" (genes with no eggNOG hit).
+# This % is a real figure to cite in your introduction/discussion.
+
+# -------------------------------------------------------------
+# Year 1 milestone: summary table across all samples
+# -------------------------------------------------------------
+rule summary_table:
+    input:
+        checkm = expand(f"{OUT}/binning/{{sample}}/checkm_results.tsv", sample=SAMPLES),
+        gtdbtk = expand(f"{OUT}/taxonomy/{{sample}}/gtdbtk_summary.tsv", sample=SAMPLES),
+        annot = expand(f"{OUT}/annotation/{{sample}}/eggnog_annotations.tsv", sample=SAMPLES)
+    output:
+        table = f"{OUT}/summary/pipeline_summary_table.tsv"
+    run:
+        import os
+        rows = []
+        for s in SAMPLES:
+            rows.append({"sample": s,
+                         "checkm_report": f"{OUT}/binning/{s}/checkm_results.tsv",
+                         "gtdbtk_summary": f"{OUT}/taxonomy/{s}/gtdbtk_summary.tsv",
+                         "annotation_file": f"{OUT}/annotation/{s}/eggnog_annotations.tsv"})
+        df = pd.DataFrame(rows)
+        os.makedirs(os.path.dirname(output.table), exist_ok=True)
+        df.to_csv(output.table, sep="\t", index=False)

@@ -1,0 +1,37 @@
+schema_version = "1.4"
+
+artifacts = ["/root/results/ceo2_microstructure.json"]
+
+[task]
+name = "turing/xrd-line-broadening"
+description = "Whole-powder-pattern modelling of nanocrystalline CeO2 with axial-divergence asymmetry: lattice parameter, lognormal size distribution and Wilkens dislocation density, cut-off radius and contrast anisotropy from Cu K-alpha XRD with a LaB6 instrument standard."
+version = "1.0.0"
+keywords = ["x-ray-diffraction", "whole-powder-pattern-modelling", "line-profile-analysis", "lognormal-size-distribution", "dislocation-density", "ceria"]
+
+[metadata]
+domain = "physical-sciences"
+category = "materials-science"
+subcategory = "powder-diffraction-line-profile-analysis"
+reward_type = "binary"
+source = "Written by PhD annotators"
+public_overlap = "None"
+
+[verifier]
+timeout_sec = 600
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[environment]
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "public"

@@ -1,0 +1,5 @@
+Magnetic reference alloys for thermogravimetric temperature calibration
+Transition temperature = temperature at the midpoint of the apparent mass step, in degC
+alloy A: 163.0
+alloy B: 354.4
+alloy C: 596.0

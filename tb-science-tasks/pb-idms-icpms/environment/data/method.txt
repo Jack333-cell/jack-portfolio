@@ -1,0 +1,6 @@
+# Quadrupole ICP-MS acquisition method (all runs)
+isotopes = 202, 204, 206, 207, 208
+dwell_per_isotope_s = 0.01
+sweeps_per_reading = 25
+detector = dual-stage discrete-dynode electron multiplier (pulse-counting and analog stages)
+each run: rinse-acid readings (phase = blank) followed by readings of the solution (phase = sample)

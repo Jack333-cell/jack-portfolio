@@ -1,0 +1,17 @@
+run_id,solution,n_readings
+R01,SRM981_a,75
+R02,SRM981_b,75
+R03,SRM981_c,75
+R04,SRM981_d,75
+R05,SRM981_br,75
+R06,RID1,75
+R07,RID2,75
+R08,SRM981_br,75
+R09,S1_blend,75
+R10,S2_blend,75
+R11,S3_blend,75
+R12,SRM981_br,75
+R13,S1_nat,75
+R14,S2_nat,75
+R15,S3_nat,75
+R16,SRM981_br,75

@@ -1,0 +1,8 @@
+# Reference materials and nuclide data
+SRM981 certified atom ratios: 204Pb/206Pb = 0.059042, 207Pb/206Pb = 0.91464, 208Pb/206Pb = 2.1681
+SRM981 is used for all SRM981_* solutions (in 2% HNO3)
+assay standard: SRM981 lead, gravimetric Pb mass fraction = 0.10017 ug/g
+spike: enriched 206Pb, atom fractions 204 = 0.00010, 206 = 0.99520, 207 = 0.00380, 208 = 0.00090
+spike: Pb mass fraction on the label = 0.500 ug/g (nominal)
+atomic masses (u): 202Hg = 201.970643, 204Hg = 203.973494, 204Pb = 203.973044, 206Pb = 205.974466, 207Pb = 206.975897, 208Pb = 207.976653
+natural Hg atom fractions: 202Hg = 0.2974, 204Hg = 0.0682

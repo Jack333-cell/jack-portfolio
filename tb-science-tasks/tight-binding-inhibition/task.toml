@@ -1,0 +1,38 @@
+schema_version = "1.4"
+
+# Artifacts: files uploaded from the agent container to the verifier container.
+artifacts = ["/root/results/inhibition_constants.json"]
+
+[task]
+name = "turing/tight-binding-inhibition"
+description = "Determine Km, kcat, Ki, alpha, active-site concentration and mechanism of a slow, tight-binding enzyme inhibitor from raw fluorogenic progress curves."
+version = "1.0.0"
+keywords = ["enzyme-kinetics", "tight-binding-inhibition", "slow-binding-inhibition", "progress-curve-analysis", "inner-filter-effect"]
+
+[metadata]
+domain = "life-sciences"
+category = "biology"
+subcategory = "enzymology"
+reward_type = "binary"
+source = "Written by PhD annotators"
+public_overlap = "None"
+
+[verifier]
+timeout_sec = 600
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[environment]
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "public"

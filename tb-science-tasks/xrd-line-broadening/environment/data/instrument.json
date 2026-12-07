@@ -1,0 +1,16 @@
+{
+  "description": "Bragg-Brentano laboratory diffractometer, Cu sealed tube, Ni filter (no monochromator), theta-2theta geometry, fixed divergence slit, both patterns recorded in one session with identical optics and step settings.",
+  "standard_pattern": "lab6_srm660c.xy",
+  "sample_pattern": "ceo2_nano.xy",
+  "wavelength_kalpha1_angstrom": 1.540593,
+  "wavelength_kalpha2_angstrom": 1.544414,
+  "intensity_ratio_kalpha2_to_kalpha1": 0.5,
+  "goniometer_radius_mm": 240.0,
+  "lab6_certified_lattice_parameter_angstrom": 4.156826,
+  "lab6_specimen_note": "NIST SRM 660c LaB6 line-profile standard with no size or strain broadening: its lines are the instrumental profile alone. Mounted at the reference height of the goniometer (no specimen displacement).",
+  "ceo2_specimen_note": "Nanocrystalline CeO2 powder (fluorite, Fm-3m), back-loaded into a holder; specimen height relative to the focusing circle was not controlled.",
+  "step_2theta_deg": 0.01,
+  "intensity_unit": "counts per step (raw, Poisson statistics)",
+  "ceo2_contrast_factor_h00": 0.19,
+  "ceo2_contrast_factor_note": "Average dislocation contrast factor of the h00 reflections of CeO2 for the 1/2<110> slip system, to be used as an exact value."
+}

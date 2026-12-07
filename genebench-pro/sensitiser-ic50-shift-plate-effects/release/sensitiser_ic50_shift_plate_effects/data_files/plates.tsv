@@ -1,0 +1,5 @@
+plate_id	assay_date	cell_line	passage	seeding_target_cells_per_well	treatment_duration_h	readout	operator	notes
+P1	2026-03-10	OVR-7	14	4000	72	CellTiter-Glo 2.0	T1	
+P2	2026-03-12	OVR-7	14	4000	72	CellTiter-Glo 2.0	T2	
+P3	2026-03-11	OVR-7	14	4000	72	CellTiter-Glo 2.0	T1	
+P4	2026-03-13	OVR-7	14	4000	72	CellTiter-Glo 2.0	T2	

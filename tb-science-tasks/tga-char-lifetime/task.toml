@@ -1,0 +1,36 @@
+schema_version = "1.4"
+artifacts = ["/app/output/results.json", "/app/output/analyze.py"]
+
+[task]
+name = "turing/tga-char-lifetime"
+description = "From raw thermogravimetry runs of an organic material in nitrogen (five heating rates, two isothermal holds, blanks and Curie-point calibration runs), predict its mass loss and char residue during a long hold at 250 degC and its residue after a fast ramp, and deliver a program that does the same for further lots."
+version = "1.0.0"
+keywords = ["thermogravimetry", "thermal-analysis", "reaction-kinetics", "pyrolysis", "char-formation", "lifetime-prediction"]
+
+[metadata]
+domain = "physical-sciences"
+category = "chemistry"
+subcategory = "physical-chemistry"
+reward_type = "binary"
+source = "Written by PhD annotators"
+public_overlap = "None"
+
+[verifier]
+timeout_sec = 3600
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[environment]
+network_mode = "public"
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240

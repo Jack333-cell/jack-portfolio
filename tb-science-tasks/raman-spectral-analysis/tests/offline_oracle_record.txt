@@ -2,6 +2,11 @@ Reward:
 Local verifier equivalent acceptance: PASS
 
 Calibration notes:
-The hardened spectrum contains a strongly overlapping Raman doublet near 1030 and 1060 cm^-1. The doublet can present as a single obvious local maximum, so a solver that only counts separated local maxima can fail the seven-peak contract. The reference analysis resolves the doublet by fitting two components in the stated 1000–1100 cm^-1 region.
+The V4 candidate contains seven Raman components, including a weak band near 930 cm^-1 that is partially buried under the broader 910 cm^-1 feature. The weak component does not form a separate dominant local maximum, so a solver that relies only on straightforward local-maxima detection can return six peaks rather than seven. The reference analysis identifies secondary components from residual structure and confirms them with a two-component local fit.
 
-The reference construction values are independently stated in tests/test_state.py. Positive tolerance variants pass, while a peak-position perturbation beyond the stated tolerance and an area perturbation beyond the stated tolerance are rejected by tests/test_calibration.py.
+The construction values are independently stated in tests/test_state.py. Positive tolerance variants pass, while a peak-position perturbation beyond the stated tolerance and an area perturbation beyond the stated tolerance are rejected by tests/test_calibration.py.
+
+
+Formatting calibration:
+- The executed contract verifier now requires exactly three decimal places for raman_shift_cm1, height_au, fwhm_cm1, and area_au_cm1.
+- The reference solver writes those four fields with %.3f formatting.

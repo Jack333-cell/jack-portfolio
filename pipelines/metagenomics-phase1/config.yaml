@@ -1,0 +1,46 @@
+# =============================================================
+# Phase 1 Pipeline Configuration
+# Gut Metagenome QC -> Assembly -> Binning -> Taxonomy -> Annotation
+# =============================================================
+# Fill in your dataset details below before running.
+# Accession numbers go in samples.tsv (see README.md).
+
+# Directory containing raw paired-end FASTQ files
+# Expected naming: {sample}_1.fastq.gz and {sample}_2.fastq.gz
+raw_reads_dir: "data/raw_reads"
+
+# Output directory (all pipeline results land here)
+outdir: "results"
+
+# Tab-separated file listing sample names, one per line, header "sample"
+samples_tsv: "samples.tsv"
+
+# Threads / resources
+threads: 16
+max_memory_gb: 100
+
+# Trimmomatic parameters
+trimmomatic:
+  adapter_file: "TruSeq3-PE.fa"       # ships with Trimmomatic; adjust path if needed
+  leading: 3
+  trailing: 3
+  slidingwindow: "4:15"
+  minlen: 50
+
+# MEGAHIT parameters
+megahit:
+  preset: "meta-large"                 # good default for complex gut metagenomes
+  min_contig_len: 1000
+
+# MetaBAT2 / CheckM
+binning:
+  min_contig_len_for_binning: 2500
+
+# GTDB-Tk — requires the GTDB reference package downloaded separately (see README)
+gtdbtk:
+  db_path: "databases/gtdbtk_r220_data"
+
+# Databases for annotation (download paths — see README for links)
+databases:
+  kegg_or_eggnog_db: "databases/eggnog_db"
+  interpro_db: "databases/interproscan-5.xx.0"

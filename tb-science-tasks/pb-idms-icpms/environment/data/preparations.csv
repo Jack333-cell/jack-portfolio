@@ -1,0 +1,14 @@
+solution,description,mass_assay_standard_g,mass_sample_g,mass_spike_g
+SRM981_a,SRM 981 in 2% HNO3,,,
+SRM981_b,SRM 981 in 2% HNO3,,,
+SRM981_c,SRM 981 in 2% HNO3,,,
+SRM981_d,SRM 981 in 2% HNO3,,,
+SRM981_br,SRM 981 bracketing standard,,,
+RID1,assay standard + spike blend,0.50211,,0.20437
+RID2,assay standard + spike blend,0.49876,,0.30192
+S1_blend,sample S1 digest + spike blend,,1.05711,0.03024
+S1_nat,sample S1 digest unspiked,,,
+S2_blend,sample S2 digest + spike blend,,0.92933,0.08729
+S2_nat,sample S2 digest unspiked,,,
+S3_blend,sample S3 digest + spike blend,,0.92931,0.00996
+S3_nat,sample S3 digest unspiked,,,

@@ -1,0 +1,24 @@
+{
+  "truth": {
+    "lattice_parameter_angstrom": 5.4153,
+    "lognormal_median_nm": 8.0,
+    "lognormal_sigma": 0.45,
+    "dislocation_density_m2": 2000000000000000.0,
+    "outer_cutoff_radius_nm": 12.0,
+    "contrast_q": 1.6,
+    "specimen_displacement_mm": 0.15,
+    "mean_diameter_nm": 8.852425963983121
+  },
+  "instrument": {
+    "zero_shift_deg": -0.06,
+    "U": 0.004,
+    "V": -0.002,
+    "W": 0.0025,
+    "X": 0.05,
+    "Y": 0.01,
+    "S_L": 0.035,
+    "H_L": 0.025
+  },
+  "contrast_factor_h00": 0.19,
+  "seed": 20261017
+}

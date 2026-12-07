@@ -1,0 +1,9 @@
+dilution_row	source_stock_id	source_stock_uM	transfer_uL	final_volume_uL
+A	WS-B	10.0	13.6	200.0
+B	WS-B	10.0	21.8	200.0
+C	WS-C	2.0	34.8	200.0
+D	WS-A	100.0	5.6	200.0
+E	WS-A	100.0	8.9	200.0
+F	WS-A	100.0	14.3	200.0
+G	WS-A	100.0	22.8	200.0
+H	WS-A	100.0	36.5	200.0
