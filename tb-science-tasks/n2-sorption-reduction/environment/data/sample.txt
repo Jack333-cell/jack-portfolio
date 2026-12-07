@@ -1,0 +1,7 @@
+# SORPTIVE N2   BATH LN2   ANALYSIS ADSORPTION
+tube_tare_g = 14.57898
+tube_plus_sample_before_degas_g = 14.60111
+degas = 300 C, 12 h, vacuum below 1e-3 Pa; tube back-filled with He and reweighed
+tube_plus_sample_after_degas_g = 14.60035
+manifold_volume_cm3 = 21.847
+barometric_pressure_kPa = 101.325

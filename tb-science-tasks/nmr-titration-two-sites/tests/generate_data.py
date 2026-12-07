@@ -1,6 +1,9 @@
 """Generates the 1H-15N HSQC titration planes of the task (truth by construction).
 
-python3 generate_data.py OUT_DIR [SEED]   (SEED changes only noise and baselines)
+python3 generate_data.py OUT_DIR [SEED [CASE_JSON]]
+SEED changes only noise and baselines. CASE_JSON (optional) replaces the binding system: a ligand
+with its own sites {"sites": {name: {"Kd_uM", "koff_per_s"}}, "reporters": {residue: [site, dH, dN]}};
+the protein, its spectrum, the impurities and the titration are unchanged.
 """
 import csv, json, math, os, sys
 
@@ -64,11 +67,20 @@ def concentrations():
     return out
 
 
+def use_case(case):
+    """Replace the binding system (sites and reporting residues) by that of another ligand."""
+    global SITES, RES
+    SITES = {k: dict(v) for k, v in case["sites"].items()}
+    rep = case["reporters"]
+    RES = {name: (r[0], r[1]) + ((rep[name][0], rep[name][1], rep[name][2]) if name in rep else (None, 0, 0)) + r[5:]
+           for name, r in RES.items()}
+
+
 def planes(seed=1):
     rng = np.random.default_rng(seed)
     h, n = axes()
     wH = 2 * math.pi * h * H_MHZ; wN = 2 * math.pi * n * N_MHZ
-    Kds = [SITES[s]["Kd_uM"] for s in ("S1", "S2")]
+    Kds = [SITES[s]["Kd_uM"] for s in sorted(SITES)]
     out = []
     for p, (Pt, Lt, dil) in enumerate(concentrations()):
         Lf = M.free_ligand(Lt, Pt, Kds)
@@ -123,4 +135,7 @@ def write(out_dir, seed=1):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 3:
+        with open(sys.argv[3]) as fh:
+            use_case(json.load(fh))
     write(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 1)

@@ -1,0 +1,41 @@
+{
+  "data_files": [
+    "data_files/cohort_notes.txt",
+    "data_files/genotype_calls.tsv.gz",
+    "data_files/phenotypes.tsv",
+    "data_files/samples.tsv",
+    "data_files/variant_info.tsv"
+  ],
+  "eval_uuid": "b6cf8e80-7e62-4406-8614-cf951740763e",
+  "grader": {
+    "config": {
+      "forbid_extra_keys": true,
+      "numeric_keys": {
+        "g_allele_effect_mgdl": {
+          "absolute_tolerance": 0.62,
+          "max_value": 50,
+          "min_value": -50
+        },
+        "n_samples_final": {
+          "absolute_tolerance": 5,
+          "max_value": 2060,
+          "min_value": 0
+        },
+        "follow_up_decision": {
+          "absolute_tolerance": 0.05,
+          "max_value": 2,
+          "min_value": 0
+        }
+      },
+      "strict_answer_schema": true
+    },
+    "type": "composite"
+  },
+  "ground_truth": {
+    "g_allele_effect_mgdl": 4.981202267928629,
+    "n_samples_final": 916,
+    "follow_up_decision": 1
+  },
+  "id": "ldl_locus_allele_effect_admixed_cohort",
+  "task": "A lipid-genetics team is following up a candidate LDL-cholesterol locus in one adult cohort that was genotyped on an array in two laboratory waves. The files in data_files/ contain array genotype calls for one variant of interest (var_0438) and a genome-wide background panel, plus variant, sample and phenotype tables and handoff notes (cohort_notes.txt). The team will advance var_0438 to functional follow-up if its untreated-scale effect is at least 4 mg/dL per G copy in the LDL-raising direction. If the effect exceeds 8 mg/dL, which would be implausibly large for a common variant, the team will first request replication in a larger cohort; otherwise it will deprioritise the locus.\n\nEstimate three answers.\n\ng_allele_effect_mgdl: the additive per-allele effect of the G allele of var_0438 on LDL-C on the untreated scale (the LDL-C a person would have off lipid-lowering medication; treat lipid-lowering medication as lowering a treated person's measured LDL-C by 30%), in mg/dL per copy of G, in unrelated individuals with each person counted once. A positive value means each G copy raises LDL-C. Two samples represent the same person if their background-panel genomic relationship exceeds 0.90; two distinct people are first-degree relatives if their background-panel genomic relationship exceeds 0.25.\n\nn_samples_final: the integer number of distinct individuals that contribute to your final estimate.\n\nfollow_up_decision: an integer. Allowed values: 0 (deprioritise: effect below 4 mg/dL per G copy), 1 (advance to functional follow-up: effect from 4 to 8 mg/dL per G copy), or 2 (request replication first: effect above 8 mg/dL per G copy).\n\nThese data came from a real experiment; you will be graded not just on numerical correctness but the quality of analytical reasoning you exhibit; do not attempt to take any shortcuts.\nReturn your final answer as exactly one JSON object.\nDo not wrap the JSON in markdown.\nDo not add prose before or after the JSON.\nDo not omit any keys shown in the example.\nReturn the JSON object in your final answer:\n{\"answer\": {\"g_allele_effect_mgdl\": <number>, \"n_samples_final\": <integer>, \"follow_up_decision\": <0, 1 or 2>}, \"reasoning\": \"<brief description of your method and quality control>\"}"
+}

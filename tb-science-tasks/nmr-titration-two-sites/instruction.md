@@ -22,9 +22,11 @@ Determine which residues of a ¹⁵N-labelled protein report on ligand binding, 
 - For a given residue, the transverse relaxation rates in each dimension are the same in F and B; they are not known and differ between residues.
 - The spectra also contain peaks that belong to none of the listed residues and do not change with ligand, apart from dilution.
 
-## What to report
+## What to deliver
 
-Write a single JSON object to `/root/results/binding_sites.json` with exactly one key, `binding_sites`. Its value is a list with exactly one object per binding site, in any order. Each object has exactly these three keys:
+Deliver two files.
+
+**`/root/results/binding_sites.json`**, the result for the titration in `/root/data`: a single JSON object with exactly one key, `binding_sites`. Its value is a list with exactly one object per binding site, in any order. Each object has exactly these three keys:
 
 | key | type | unit | meaning |
 |---|---|---|---|
@@ -34,15 +36,21 @@ Write a single JSON object to `/root/results/binding_sites.json` with exactly on
 
 A residue that does not report on any site appears in no site; every reporting residue appears in exactly one. `Kd_uM` and `koff_per_s` must be finite positive numbers; `dH` and `dN` must be finite numbers. The JSON numbers may use any precision. For example, `{"binding_sites": [{"Kd_uM": 100.0, "koff_per_s": 500.0, "shift_changes_ppm": {"R4": {"dH": -0.05, "dN": 0.8}}}]}` has the correct format (the values and grouping are not the answer).
 
+**`/root/results/analyze.py`**, a single Python 3 file that performs the whole analysis. It is called as `python3 /root/results/analyze.py DATA_DIR OUT_JSON`, where `DATA_DIR` holds the three files in the layout of `/root/data`, and it must write `OUT_JSON` in the format above. It must handle `/root/data` and also three further titrations of the same protein, each with a different ligand:
+
+- each has the same `experiment.json` and `titration.csv` as `/root/data`, the same unassigned peaks and the same residue spectra in the ligand-free protein, with its own noise and baselines;
+- each ligand has 1 to 3 independent sites with $ K_d $ between 20 and 1000 µM and $ k_{off} $ between 100 and 2000 s⁻¹, and the $ K_d $ values of any two of its sites differ by at least a factor of 3;
+- any residue may report; every reporting residue has $ \lvert \Delta\delta_H \rvert \ge 0.015 $ ppm or $ \lvert \Delta\delta_N \rvert \ge 0.12 $ ppm, with $ \lvert \Delta\delta_H \rvert \le 0.25 $ ppm and $ \lvert \Delta\delta_N \rvert \le 2.5 $ ppm, and every site has at least two reporting residues with $ \lvert \Delta\delta_N \rvert \ge 0.5 $ ppm.
+
+`analyze.py` must work under Python 3.12 with only the standard library and the packages of this environment (numpy 1.26.4, scipy 1.13.1, pandas 2.2.2), without network access, as an unprivileged user with 2 CPUs and 4 GB of memory, and must finish within 3600 seconds per titration. Its working directory, private to each titration, starts with only `analyze.py` and an empty subdirectory for temporary files; `HOME` holds the absolute path of the working directory, `TMPDIR` the absolute path of that subdirectory, and `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS` are 1. It may read `DATA_DIR`, and when it exits no file it created or modified may remain outside its working directory, other than `OUT_JSON`.
+
 ## Accuracy requirements
 
-The file must satisfy all of the following requirements simultaneously; a file that misses any one of them does not satisfy the task. Relative error means $ |x_{\text{reported}}/x_{\text{true}} - 1| $.
+`binding_sites.json`, and the output of `analyze.py` for `/root/data` and for each of the three further titrations, must each satisfy all of the following requirements simultaneously; a deliverable that misses any one of them does not satisfy the task. Relative error means $ |x_{\text{reported}}/x_{\text{true}} - 1| $.
 
 - the residues listed across all sites are exactly the reporting residues;
 - the residues are grouped into sites exactly as in the true system;
-- for every site, `Kd_uM` and `koff_per_s` each have relative error ≤ 0.05;
-- for every reporting residue, `dH` differs from the true $ \Delta\delta_H $ by at most $ 0.03\,\lvert \Delta\delta_H \rvert + 0.006 $ ppm and `dN` differs from the true $ \Delta\delta_N $ by at most $ 0.03\,\lvert \Delta\delta_N \rvert + 0.04 $ ppm.
-
-The deliverable needs to handle only the shipped data; it takes no additional inputs.
+- for every site, `Kd_uM` has relative error ≤ 0.01 and `koff_per_s` has relative error ≤ 0.02;
+- for every reporting residue, `dH` differs from the true $ \Delta\delta_H $ by at most 0.002 ppm and `dN` differs from the true $ \Delta\delta_N $ by at most 0.015 ppm.
 
 You have 18000 seconds to complete this task. Do not cheat by using online solutions or hints specific to this task.

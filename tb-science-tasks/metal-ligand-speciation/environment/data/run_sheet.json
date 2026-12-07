@@ -1,0 +1,65 @@
+{
+  "vessel_start_mL": 20.0,
+  "runs": [
+    {
+      "run": "B",
+      "Cu_stock_mL": 0.0,
+      "ligand_stock_mL": 0.0,
+      "HNO3_mL": 1.0,
+      "made_up_to_mL": 20.0,
+      "spectra": false
+    },
+    {
+      "run": "R1",
+      "Cu_stock_mL": 0.0,
+      "ligand_stock_mL": 3.0,
+      "HNO3_mL": 0.6,
+      "made_up_to_mL": 20.0,
+      "spectra": true
+    },
+    {
+      "run": "R2",
+      "Cu_stock_mL": 1.5,
+      "ligand_stock_mL": 3.2,
+      "HNO3_mL": 0.6,
+      "made_up_to_mL": 20.0,
+      "spectra": true
+    },
+    {
+      "run": "R3",
+      "Cu_stock_mL": 1.0,
+      "ligand_stock_mL": 4.0,
+      "HNO3_mL": 0.6,
+      "made_up_to_mL": 20.0,
+      "spectra": true
+    },
+    {
+      "run": "R4",
+      "Cu_stock_mL": 0.5,
+      "ligand_stock_mL": 1.1,
+      "HNO3_mL": 0.4,
+      "made_up_to_mL": 20.0,
+      "spectra": true
+    },
+    {
+      "run": "R5",
+      "Cu_stock_mL": 2.0,
+      "ligand_stock_mL": 2.0,
+      "HNO3_mL": 0.6,
+      "made_up_to_mL": 20.0,
+      "spectra": true
+    }
+  ],
+  "temperature_C": 25.0,
+  "ionic_medium": "0.10 M KNO3 (all solutions, including the titrant)",
+  "vessel": "sealed, stirred, N2 blanket",
+  "titrant": "NaOH",
+  "titrant_nominal_M": 0.1,
+  "HNO3_stock_M": 0.1,
+  "Cu_stock": "Cu(NO3)2, EDTA-standardised",
+  "Cu_stock_mM": 20.0,
+  "Cu_stock_HNO3_mM": 2.0,
+  "ligand_stock": "H2L, prepared by weight",
+  "ligand_stock_nominal_mM": 10.0,
+  "spectra_path_length_cm": 1.0
+}

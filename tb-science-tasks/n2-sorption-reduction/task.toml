@@ -1,0 +1,36 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "turing/n2-sorption-reduction"
+description = "Reduce raw volumetric N2 (77 K) physisorption records of a porous carbon to BET area, total pore volume and Dubinin-Radushkevich micropore volume, as a program graded on further runs."
+version = "1.0"
+keywords = ["physisorption", "volumetric adsorption", "BET", "pore volume", "Dubinin-Radushkevich", "free space", "non-ideality"]
+
+[metadata]
+domain = "physical-sciences"
+category = "chemistry"
+subcategory = "porous-materials characterization by gas physisorption"
+reward_type = "binary"
+source = "original"
+public_overlap = "none"
+
+[environment]
+network_mode = "public"
+cpus = 2
+memory_mb = 4096
+storage_mb = 4096
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[verifier]
+timeout_sec = 1800
+network_mode = "no-network"
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096

@@ -1,0 +1,38 @@
+schema_version = "1.4"
+
+# Artifacts: files uploaded from the agent container to the verifier container.
+artifacts = ["/app/output/results.json"]
+
+[task]
+name = "turing/metal-ligand-speciation"
+description = "Analyse computationally reconstructed potentiometric and UV–visible benchmark records adopted from a laboratory copper(II)-ligand speciation experiment; recover species and constants against experimentally established laboratory reference values."
+version = "1.0.0"
+keywords = ["potentiometric-titration", "solution-equilibria", "speciation", "stability-constants", "spectrophotometry", "glass-electrode-calibration", "model-selection"]
+
+[metadata]
+domain = "physical-sciences"
+category = "chemistry"
+subcategory = "solution-equilibria"
+reward_type = "binary"
+source = "Written by PhD annotators"
+public_overlap = "None"
+
+[verifier]
+timeout_sec = 600
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[environment]
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "public"

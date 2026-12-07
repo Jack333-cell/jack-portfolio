@@ -17,8 +17,29 @@ python3 solve.py DATA_DIR OUT_JSON
 """
 import csv, itertools, json, math, os, sys
 
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")       # one BLAS thread: the host may report more cores than are allotted
 import numpy as np
 from scipy.optimize import brentq, least_squares, minimize
+import scipy.linalg
+import scipy.optimize._lsq.trf as _trf
+
+
+def _thin_svd(J, full_matrices=False, **kw):
+    """Thin SVD of a tall Jacobian from the eigendecomposition of J^T J (about 5x faster than
+    LAPACK here); falls back to the direct SVD when J is ill-conditioned."""
+    m, n = J.shape
+    if full_matrices or m < 20 * n:
+        return scipy.linalg.svd(J, full_matrices=full_matrices, **kw)
+    w, V = np.linalg.eigh(J.T @ J)
+    w, V = w[::-1], V[:, ::-1]
+    if w[-1] <= w[0] * 1e-12:
+        return scipy.linalg.svd(J, full_matrices=False, **kw)
+    s = np.sqrt(w)
+    return (J @ V) / s, s, V.T
+
+
+_trf.svd = _thin_svd
 
 
 # ---------------------------------------------------------------- physics
@@ -79,6 +100,56 @@ class Data:
         return 2 * math.pi * hp * self.Hm, 2 * math.pi * np_ * self.Nm
 
 
+# ---------------------------------------------------------------- static-peak whole-plane fits
+def _lor(w, Om, R):
+    """1D absorption Lorentzian and its derivatives with respect to Om and R."""
+    d = w - Om; q = R * R + d * d
+    return R / q, 2 * R * d / (q * q), (d * d - R * R) / (q * q)
+
+
+def static_fit(D, img, pk, lo, hi, nfev):
+    """Whole-plane least squares of static 2D Lorentzians (h, n, HWHM_H Hz, HWHM_N Hz per peak) plus
+    the quadratic baseline; amplitudes and baseline solved linearly (variable projection) and an
+    analytic Kaufman Jacobian for the peak parameters."""
+    y = img.ravel(); npk = len(pk)
+    cH, cN = 2 * math.pi * D.Hm, 2 * math.pi * D.Nm
+
+    def parts(x):
+        P = x.reshape(npk, 4)
+        LH = [_lor(D.wH, cH * h, 2 * math.pi * gH) for h, _, gH, _ in P]
+        LN = [_lor(D.wN, cN * n, 2 * math.pi * gN) for _, n, _, gN in P]
+        A = np.empty((y.size, npk + D.B.shape[1]))
+        for i in range(npk):
+            A[:, i] = np.outer(LN[i][0], LH[i][0]).ravel()
+        A[:, npk:] = D.B
+        return LH, LN, A
+
+    def solve(x):
+        LH, LN, A = parts(x)
+        Q, Rm = np.linalg.qr(A)
+        c = np.linalg.solve(Rm, Q.T @ y)
+        return LH, LN, A, Q, c
+
+    def resid(x):
+        _, _, A, _, c = solve(x)
+        return A @ c - y
+
+    def jac(x):
+        LH, LN, A, Q, c = solve(x)
+        J = np.empty((y.size, 4 * npk))
+        for i in range(npk):
+            cols = [np.outer(LN[i][0], LH[i][1] * cH), np.outer(LN[i][1] * cN, LH[i][0]),
+                    np.outer(LN[i][0], LH[i][2] * 2 * math.pi), np.outer(LN[i][2] * 2 * math.pi, LH[i][0])]
+            for t, col in enumerate(cols):
+                J[:, 4 * i + t] = c[i] * col.ravel()
+        return J - Q @ (Q.T @ J)
+
+    x0 = np.clip(np.array(pk, float).ravel(), np.array(lo) + 1e-9, np.array(hi) - 1e-9)
+    r = least_squares(resid, x0, jac=jac, bounds=(lo, hi), x_scale="jac", max_nfev=nfev)
+    _, _, A, _, c = solve(r.x)
+    return r.x.reshape(npk, 4), c, (y - A @ c).reshape(img.shape)
+
+
 # ---------------------------------------------------------------- step 1: free spectrum
 def fit_free(D):
     ref_idx = [i for i in range(len(D.Lt)) if D.Lt[i] == 0]
@@ -108,10 +179,8 @@ def fit_free(D):
         lo = []; hi = []
         for i, (hp, np_, gH, gN) in enumerate(peaks):
             lo += [hp - 0.05, np_ - 0.4, 3, 2]; hi += [hp + 0.05, np_ + 0.4, 40, 25]
-        r = least_squares(resid, x0, args=(npk,), bounds=(lo, hi), x_scale="jac", max_nfev=60)
-        peaks = [list(p) for p in r.x.reshape(npk, 4)]
-        c, A = solve_lin(peaks)
-        res = (img.ravel() - A @ c).reshape(img.shape)
+        P, c, res = static_fit(D, img, peaks, lo, hi, 60)
+        peaks = [list(p) for p in P]
         sig16 = D.sig[ref_idx[0]] / D.fac[ref_idx[0]] / math.sqrt(len(ref_idx))
         k = np.unravel_index(np.argmax(res), res.shape)
         if res[k] < 8 * sig16 * 3 or rnd == 2:
@@ -212,15 +281,11 @@ def track(D, peaks):
             c, *_ = np.linalg.lstsq(A, img, rcond=None)
             return A @ c - img
 
-        x0 = np.array(cur).ravel()
         lo, hi = [], []
         for (hp, np_, gH, gN) in cur:
             lo += [hp - 0.12, np_ - 0.9, 3, 2]; hi += [hp + 0.12, np_ + 0.9, 120, 80]
-        x0 = np.clip(x0, np.array(lo) + 1e-9, np.array(hi) - 1e-9)
-        r = least_squares(resid, x0, bounds=(lo, hi), x_scale="jac", max_nfev=40)
-        cur = [list(v) for v in r.x.reshape(-1, 4)]
-        A = np.vstack([shapes(r.x.reshape(-1, 4)), D.B.T]).T
-        c, *_ = np.linalg.lstsq(A, img, rcond=None)
+        P, c, _ = static_fit(D, img.reshape(D.planes.shape[1:]), cur, lo, hi, 40)
+        cur = [list(v) for v in P]
         traj.append((k, [cur[i] + [c[i]] for i in range(len(cur))]))
         print("tracked plane", k, file=sys.stderr, flush=True)
     traj.sort()
@@ -293,9 +358,12 @@ class Global:
             m[:, self.wpos[i]] += self.contrib(i, math.exp(sites[k][0]), math.exp(sites[k][1]), delta[i], Lf)
         return m
 
+    def proj_all(self, F):        # proj() applied to every row of F [plane, masked pixel]
+        return F - (F @ self.Bp.T) @ self.B.T
+
     def resid(self, assign, sites, delta):
         m = self.model(assign, sites, delta)
-        return np.concatenate([self.proj(self.y[q] - m[q]) / self.D.sig[q] for q in range(len(self.D.Lt))])
+        return (self.proj_all(self.y - m) / self.D.sig[:, None]).ravel()
 
     def fit(self, assign, sites, delta, nfev=60):
         keys = sorted(sites)
@@ -311,13 +379,16 @@ class Global:
         def jac(x):
             st, dl = unpack(x)
             Lf = self.lfree(st)
-            J = np.zeros((nq * npx, len(x)))
+            J = np.zeros((nq * npx, len(x)), order="F")       # columns contiguous
             base = {i: self.contrib(i, math.exp(st[assign[i]][0]), math.exp(st[assign[i]][1]), dl[i], Lf) for i in res_ids}
 
+            sig = np.asarray(self.D.sig, float)[:, None]
+            coef = {}                                          # baseline coefficients per column
+
             def put(col, i, dc):
-                full = np.zeros((nq, npx)); full[:, self.wpos[i]] = dc
-                for q in range(nq):
-                    J[q * npx:(q + 1) * npx, col] -= self.proj(full[q]) / self.D.sig[q]
+                w = self.wpos[i]
+                J[:, col].reshape(nq, npx)[:, w] -= dc / sig
+                coef[col] = coef.get(col, 0.0) + dc @ self.Bp[:, w].T
             for j, k in enumerate(keys):
                 for t in range(2):
                     h = 1e-4
@@ -334,6 +405,8 @@ class Global:
                     d2 = list(dl[i]); d2[t] += h
                     c2 = self.contrib(i, math.exp(st[assign[i]][0]), math.exp(st[assign[i]][1]), d2, Lf)
                     put(o + 2 * jj + t, i, (c2 - base[i]) / h)
+            for col, cf in coef.items():                       # add back the projected-out baseline part
+                J[:, col].reshape(nq, npx)[:] += (cf @ self.B.T) / sig
             return J
 
         x0 = [v for k in keys for v in sites[k]] + [v for i in res_ids for v in delta[i]]

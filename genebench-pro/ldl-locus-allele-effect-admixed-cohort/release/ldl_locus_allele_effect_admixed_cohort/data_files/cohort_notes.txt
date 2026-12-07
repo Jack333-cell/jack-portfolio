@@ -1,0 +1,13 @@
+Cohort handoff notes
+
+Study: adult cohort with a fasting LDL-cholesterol draw, genotyped on a genome-wide array in two laboratory/genotyping waves.
+
+Files
+- genotype_calls.tsv.gz : one row per sample_id, one column per variant. Values are copies (0/1/2) of the variant's COUNTED allele in variant_info.tsv; NA = no call.
+- variant_info.tsv      : variant_id, chrom, pos, counted_allele, other_allele.
+- samples.tsv           : sample_id, genotyping_batch (B1/B2).
+- phenotypes.tsv        : sample_id, assay_lab, ldl_c_mgdl (LDL-C in mg/dL, as measured), lipid_lowering_rx (1 = on lipid-lowering medication at the time of the draw, 0 = not), age_years, sex (F/M). NA = missing.
+
+Notes
+- The variant of interest is var_0438.
+- Lipid-lowering medication of the class used in this cohort lowers measured LDL-C by 30% on average.

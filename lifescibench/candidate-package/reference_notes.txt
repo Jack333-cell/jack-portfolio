@@ -1,0 +1,25 @@
+Interpretation rules for this task
+==================================
+
+Definitions
+- Catalytic efficiency = kcat / Km.
+- All comparisons to WT use the measurements provided in the input files.
+
+Thresholds
+- Reduced expression: expression < 70% of WT.
+- Destabilized protein: delta_Tm_C <= -5.0 C.
+- Major substrate-binding defect: KD >= 5 x WT KD.
+- Major catalytic defect: catalytic efficiency <= 10% of WT catalytic efficiency.
+
+Direct catalytic-site candidate
+A mutant is a direct catalytic-site candidate only if ALL are true:
+- expression >= 80% of WT,
+- delta_Tm_C > -3.0 C,
+- KD < 2 x WT KD,
+- catalytic efficiency <= 10% of WT.
+
+Primary stability-defect mutant
+Among mutants meeting the destabilized-protein threshold, choose the mutant with the most negative delta_Tm_C. If tied, choose the lower expression value.
+
+Primary binding-defect mutant
+Among mutants meeting the major substrate-binding-defect threshold, choose the mutant with the highest fold-increase in KD vs WT, provided expression >= 80% and delta_Tm_C > -3.0 C.

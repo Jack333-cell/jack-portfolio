@@ -1,0 +1,11 @@
+{
+  "wt_catalytic_efficiency": 0.0,
+  "lowest_efficiency_mutant": "...",
+  "catalytic_site_mutant": "...",
+  "stability_defect_mutant": "...",
+  "binding_defect_mutant": "...",
+  "catalytic_site_efficiency_percent_wt": 0.0,
+  "discordant_mutant": "...",
+  "primary_assay_interpretation": "...",
+  "discordance_conclusion": "..."
+}

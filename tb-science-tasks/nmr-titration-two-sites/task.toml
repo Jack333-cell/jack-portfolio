@@ -1,11 +1,11 @@
 schema_version = "1.4"
 
 # Artifacts: files uploaded from the agent container to the verifier container.
-artifacts = ["/root/results/binding_sites.json"]
+artifacts = ["/root/results/binding_sites.json", "/root/results/analyze.py"]
 
 [task]
 name = "turing/nmr-titration-two-sites"
-description = "From raw 1H-15N HSQC titration planes of a crowded spectrum with overlapping peaks, impurity peaks, plane-dependent baselines and intermediate exchange, find which residues of a protein report on ligand binding, how many independent binding sites there are and which residues report on each, and determine each site's Kd, koff and the per-residue 1H and 15N shift changes."
+description = "From raw 1H-15N HSQC titration planes of a crowded spectrum with overlapping peaks, impurity peaks, plane-dependent baselines and intermediate exchange, find which residues of a protein report on ligand binding, how many independent binding sites there are and which residues report on each, and determine each site's Kd, koff and the per-residue 1H and 15N shift changes; deliver the analysis as a program that is also run on further titrations with other ligands."
 version = "1.0.0"
 keywords = ["nmr", "hsqc", "ligand-titration", "lineshape-analysis", "chemical-exchange", "bloch-mcconnell", "binding-sites", "model-selection"]
 
@@ -18,14 +18,14 @@ source = "Written by PhD annotators"
 public_overlap = "None"
 
 [verifier]
-timeout_sec = 600
+timeout_sec = 15000
 environment_mode = "separate"
 network_mode = "no-network"
 
 [verifier.environment]
 network_mode = "no-network"
-cpus = 1
-memory_mb = 2048
+cpus = 2
+memory_mb = 4096
 
 [agent]
 timeout_sec = 18000
