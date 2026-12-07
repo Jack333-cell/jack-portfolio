@@ -1,0 +1,12 @@
+artifacts = ["/root/results/phase_model.json"]
+
+[task]
+name = "terminal-bench-science/raman-polymorph-identification-v4"
+description = "Identify a TiO2 polymorph from experimental Raman reference spectra and produce transferable phase fingerprints."
+schema_version = "1.4"
+
+[agent]
+network_mode = "public"
+
+[verifier]
+network_mode = "no-network"

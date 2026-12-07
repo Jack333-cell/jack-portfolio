@@ -1,0 +1,7 @@
+Reward:
+Local verifier equivalent acceptance: PASS
+
+Calibration notes:
+The hardened spectrum contains a strongly overlapping Raman doublet near 1030 and 1060 cm^-1. The doublet can present as a single obvious local maximum, so a solver that only counts separated local maxima can fail the seven-peak contract. The reference analysis resolves the doublet by fitting two components in the stated 1000–1100 cm^-1 region.
+
+The reference construction values are independently stated in tests/test_state.py. Positive tolerance variants pass, while a peak-position perturbation beyond the stated tolerance and an area perturbation beyond the stated tolerance are rejected by tests/test_calibration.py.
