@@ -1,0 +1,38 @@
+schema_version = "1.4"
+
+# Artifacts: files uploaded from the agent container to the verifier container.
+artifacts = ["/root/results/kinetics.json"]
+
+[task]
+name = "turing/frumkin-corrected-kinetics"
+description = "Determine the formal potential, Frumkin-corrected standard rate constant and transfer coefficient, and diffusion coefficients of a dicationic redox couple from cyclic voltammograms at a mercury drop in four electrolyte concentrations."
+version = "1.0.0"
+keywords = ["cyclic-voltammetry", "frumkin-correction", "electrode-kinetics", "double-layer", "digital-simulation"]
+
+[metadata]
+domain = "physical-sciences"
+category = "chemistry"
+subcategory = "electrochemistry"
+reward_type = "binary"
+source = "Written by PhD annotators"
+public_overlap = "None"
+
+[verifier]
+timeout_sec = 600
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[environment]
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "public"

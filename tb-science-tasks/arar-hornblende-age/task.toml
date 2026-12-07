@@ -1,0 +1,37 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "turing/arar-hornblende-age"
+description = "From raw single-collector noble-gas mass spectrometer data of a full 40Ar/39Ar sequence (air pipettes, extraction blanks, CaF2 and K-glass salts, flux-monitor grains and a furnace step-heating of a hornblende with excess argon), determine J at the hornblende position, its age and the 40Ar/36Ar of its trapped argon, and deliver a program that does the same for further sequences."
+version = "1.0"
+keywords = ["40Ar/39Ar geochronology", "noble gas mass spectrometry", "step heating", "inverse isochron", "excess argon", "neutron fluence gradient", "interference corrections", "mass discrimination"]
+
+[metadata]
+domain = "earth-sciences"
+category = "geosciences"
+subcategory = "geochronology: 40Ar/39Ar dating"
+reward_type = "binary"
+source = "original"
+public_overlap = "none"
+
+[environment]
+build_timeout_sec = 1800
+network_mode = "public"
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[verifier]
+timeout_sec = 4200
+network_mode = "no-network"
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096

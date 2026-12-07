@@ -1,0 +1,26 @@
+variant_id	gene	consequence	FILTER	DP	GQ	REVEL
+chr2:101:A:G	ABCD1	missense	PASS	44	68	0.91
+chr2:205:C:T	ABCD1	frameshift	PASS	52	75	
+chr4:310:G:A	GENE2	missense	PASS	48	61	0.93
+chr4:400:T:C	GENE2	missense	PASS	46	55	0.65
+chr7:510:C:A	GENE3	stop_gained	PASS	37	66	
+chr9:610:G:T	GENE4	frameshift	PASS	59	80	
+chr9:700:A:C	GENE4	canonical_splice	PASS	41	69	
+chr11:810:C:G	GENE5	frameshift	PASS	19	71	
+chr11:920:G:A	GENE5	missense	PASS	43	72	0.95
+chr12:1001:T:G	GENE6	missense	q10	51	79	0.98
+chr12:1105:A:C	GENE6	frameshift	PASS	54	82	
+chr14:1210:G:C	GENE7	missense	PASS	33	29	0.88
+chr14:1300:C:T	GENE7	stop_gained	PASS	36	70	
+chr15:1411:A:G	GENE8	synonymous	PASS	60	90	
+chr15:1515:C:A	GENE8	frameshift	PASS	62	88	
+chr16:1610:G:T	GENE9	missense	PASS	40	65	0.84
+chr16:1720:T:C	GENE9	canonical_splice	PASS	45	64	
+chr17:1818:C:G	GENE10	missense	PASS	50	73	0.79
+chr17:1902:G:A	GENE10	missense	PASS	49	74	0.8
+chr18:2010:A:T	GENE11	frameshift	PASS	38	58	
+chr18:2105:G:C	GENE11	stop_gained	PASS	42	62	
+chr19:2201:C:T	GENE12	canonical_splice	PASS	35	59	
+chr19:2310:A:G	GENE12	missense	PASS	39	63	0.73
+chr20:2400:T:A	GENE13	missense	PASS	45	67	0.72
+chr20:2501:C:G	GENE13	frameshift	PASS	47	70	

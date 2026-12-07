@@ -1,0 +1,38 @@
+schema_version = "1.4"
+
+# Artifacts: files uploaded from the agent container to the verifier container.
+artifacts = ["/root/results/nanoparticle_saxs.json"]
+
+[task]
+name = "turing/coreshell-saxs-slit"
+description = "Determine the core-radius distribution, shell thickness and volume fraction of concentrated core-shell nanoparticles from raw slit-collimated SAXS counts on an absolute scale."
+version = "1.0.0"
+keywords = ["saxs", "small-angle-scattering", "nanoparticles", "slit-smearing", "percus-yevick", "absolute-calibration"]
+
+[metadata]
+domain = "physical-sciences"
+category = "materials-science"
+subcategory = "small-angle-scattering"
+reward_type = "binary"
+source = "Written by PhD annotators"
+public_overlap = "None"
+
+[verifier]
+timeout_sec = 600
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[environment]
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "public"

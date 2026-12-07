@@ -1,0 +1,36 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "turing/esz-aggregate-count"
+description = "Reduce raw list-mode events of an electrical sensing zone (Coulter-principle) counter to the object concentration, doublet fraction and primary-sphere median diameter of a microsphere suspension, as a program graded on further measurements."
+version = "1.0"
+keywords = ["electrical sensing zone", "Coulter counter", "particle counting", "coincidence correction", "aggregation", "list mode", "particle size"]
+
+[metadata]
+domain = "physical-sciences"
+category = "chemistry"
+subcategory = "colloid and particle characterisation by electrical sensing zone counting"
+reward_type = "binary"
+source = "original"
+public_overlap = "none"
+
+[environment]
+network_mode = "public"
+cpus = 2
+memory_mb = 4096
+storage_mb = 4096
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[verifier]
+timeout_sec = 2400
+network_mode = "no-network"
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096

@@ -1,0 +1,7 @@
+Inheritance reference
+=====================
+For a recessive compound-heterozygous explanation, the two qualifying alleles must be supported as being in trans. With trio genotypes, one allele inherited only from the mother and one inherited only from the father provides parental-origin support for trans inheritance. If both qualifying heterozygous alleles are inherited from the same parent, the pair is not a supported recessive compound-heterozygous explanation from these data.
+
+Phase confidence
+----------------
+Report `parental_origin_supported` when parental origins establish one maternal and one paternal allele. Report `indeterminate` when the supplied trio genotypes cannot establish that relationship. Do not infer molecular phasing beyond what the supplied trio supports.

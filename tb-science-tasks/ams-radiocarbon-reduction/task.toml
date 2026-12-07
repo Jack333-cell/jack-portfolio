@@ -1,0 +1,36 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "turing/ams-radiocarbon-reduction"
+description = "Reduce raw AMS cycle data of a radiocarbon wheel (standards, size-series blanks, four unknowns) to F14C and conventional radiocarbon ages, as a program graded on further wheels."
+version = "1.0"
+keywords = ["radiocarbon", "accelerator mass spectrometry", "F14C", "isotope fractionation", "delta13C normalisation", "process blank", "conventional radiocarbon age"]
+
+[metadata]
+domain = "physical-sciences"
+category = "chemistry"
+subcategory = "radiocarbon dating by accelerator mass spectrometry"
+reward_type = "binary"
+source = "original"
+public_overlap = "none"
+
+[environment]
+network_mode = "public"
+cpus = 2
+memory_mb = 4096
+storage_mb = 4096
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[verifier]
+timeout_sec = 1800
+network_mode = "no-network"
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096

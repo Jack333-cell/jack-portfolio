@@ -1,0 +1,25 @@
+# Volume-averaged peak-to-total ratio of the 1 L Marinelli geometry (water matrix, 1 mm Cu absorber),
+# measured with single-line sources. Total = all counts above the 22 keV threshold.
+# energy_keV  peak_to_total
+    50  0.8975
+    60  0.8766
+    80  0.8361
+   100  0.7979
+   122  0.7585
+   150  0.7123
+   200  0.6401
+   250  0.5791
+   300  0.5274
+   400  0.4449
+   500  0.3828
+   600  0.3346
+   700  0.2963
+   800  0.2653
+  1000  0.2184
+  1200  0.1847
+  1400  0.1595
+  1600  0.1400
+  1800  0.1245
+  2000  0.1118
+  2500  0.0888
+  3000  0.0732

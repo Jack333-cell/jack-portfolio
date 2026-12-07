@@ -1,0 +1,19 @@
+{
+  "impurity_D_present": true,
+  "assay_A_percent": {
+    "value": 98.63,
+    "rel_tol": 0.005
+  },
+  "impurity_B_percent": {
+    "value": 0.347,
+    "rel_tol": 0.05
+  },
+  "impurity_C_percent": {
+    "value": 0.212,
+    "rel_tol": 0.05
+  },
+  "impurity_D_percent": {
+    "value": 0.043,
+    "rel_tol": 0.4
+  }
+}

@@ -1,0 +1,36 @@
+schema_version = "1.4"
+artifacts = ["/app/output/results.json", "/app/output/analyze.py"]
+
+[task]
+name = "turing/hpge-effluent-assay"
+description = "Activity concentrations of Mn-54, Co-60, Cs-134 and Cs-137 in liquid effluent from raw HPGe spectra in a close Marinelli geometry, with true-coincidence-summing corrections; graded on the shipped measurement and on held-out measurements processed by the agent's program."
+version = "1.0.0"
+keywords = ["gamma spectrometry", "HPGe", "coincidence summing", "radionuclides", "effluent monitoring"]
+
+[metadata]
+domain = "physical-sciences"
+category = "chemistry"
+subcategory = "radiochemistry"
+reward_type = "binary"
+source = "Written by PhD annotators"
+public_overlap = "None"
+
+[verifier]
+timeout_sec = 3000
+network_mode = "no-network"
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[environment]
+network_mode = "public"
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240

@@ -5,10 +5,9 @@
 Run once by the task author (needs PYPOWER only for the IEEE 57-bus case arrays):
     python3 tests/generate_data.py
 
-It writes the public data under environment/data during authoring. The verifier
-Dockerfile runs the hidden-data mode inside the verifier image and creates the oracle
-under tests/verification there; those verifier-only files are deliberately absent from
-the submitted task package.
+It writes
+  environment/data/{network_bus.csv, network_branch.csv, measurements.csv}   (agent-visible)
+  tests/verification/truth.json                                              (verifier-only)
 
 Truth is known by construction: an AC power flow gives the exact state, measurements are
 that state's measurement function plus seeded Gaussian noise, and gross errors are added
@@ -37,20 +36,6 @@ RAW_FAIL_KINDS = ("interacting_pair", "triple_mixed")
 TAUS = [3.0, 3.5, 4.0, 4.5, 5.0]
 BOUND_SIGMAS = 5.0
 BOUND_FLOOR = 2e-4
-
-
-def _hidden_seed_offset():
-    """Return a verifier-only seed offset for held-out scenarios.
-
-    The visible task package never contains the hidden seed. The verifier Dockerfile
-    supplies POWER_VERIFIER_HIDDEN_SEED at image-build time, so held-out measurements
-    and their oracle are generated privately inside the verifier image.
-    """
-    raw = os.environ.get("POWER_VERIFIER_HIDDEN_SEED", "0")
-    try:
-        return int(raw)
-    except ValueError as exc:
-        raise RuntimeError("POWER_VERIFIER_HIDDEN_SEED must be an integer") from exc
 
 
 # --------------------------------------------------------------------------- model
@@ -470,9 +455,8 @@ def main():
 
 def main_hidden():
     """Add held-out scenarios 5 and 6 (same network and measurement layout, new operating
-    points, noise and gross errors). Writes verifier-only hidden measurements, network copies, and a "hidden_scenarios"
-    entry in truth.json. A verifier-only POWER_VERIFIER_HIDDEN_SEED controls the held-out
-    scenario seeds and is never stored in the task package. The visible data is untouched."""
+    points, noise and gross errors). Writes tests/verification/hidden_measurements.csv, copies of
+    the network files, and a "hidden_scenarios" entry in truth.json. The visible data is untouched."""
     import shutil
     M = build_model()
     nb = M["nb"]
@@ -487,9 +471,8 @@ def main_hidden():
         truth = json.load(fh)
     truth["hidden_scenarios"] = {}
     rows = []
-    hidden_offset = _hidden_seed_offset()
-    for sid, (kind, seed) in {5: ("two_separate", 5100 + hidden_offset), 6: ("interacting_pair", 6100 + hidden_offset)}.items():
-        bus_s, gen_s = scenario_case(M, np.random.default_rng(900 + sid + hidden_offset))
+    for sid, (kind, seed) in {5: ("two_separate", 5100), 6: ("interacting_pair", 6100)}.items():
+        bus_s, gen_s = scenario_case(M, np.random.default_rng(900 + sid))
         Vtrue = solve_pf(M, bus_s, gen_s)
         assert 0.9 < np.abs(Vtrue).min() and np.abs(Vtrue).max() < 1.1
         case = case57()

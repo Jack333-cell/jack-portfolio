@@ -1,0 +1,9 @@
+library_id	replicate	library_type	count_column	transfection_date	cell_line	i7_index	notes
+L01	rep1	DNA	rep1_DNA	2026-05-12	HepG2	N701	
+L02	rep1	RNA	rep1_RNA	2026-05-12	HepG2	N702	
+L03	rep2	DNA	rep2_DNA	2026-05-14	HepG2	N703	
+L04	rep2	RNA	rep2_RNA	2026-05-14	HepG2	N704	
+L05	rep3	DNA	rep3_DNA	2026-05-19	HepG2	N705	re-demultiplexed after index sheet correction
+L06	rep3	RNA	rep3_RNA	2026-05-19	HepG2	N706	
+L07	rep4	DNA	rep4_DNA	2026-05-21	HepG2	N707	
+L08	rep4	RNA	rep4_RNA	2026-05-21	HepG2	N710	lane 2 partial failure

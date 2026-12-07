@@ -1,0 +1,20 @@
+{
+  "qc_excluded": 0,
+  "functional_excluded": 0,
+  "stability_excluded": 0,
+  "eligible_count": 0,
+  "ranked_variants": [
+    {
+      "mutation": "",
+      "score": 0.0
+    },
+    {
+      "mutation": "",
+      "score": 0.0
+    },
+    {
+      "mutation": "",
+      "score": 0.0
+    }
+  ]
+}

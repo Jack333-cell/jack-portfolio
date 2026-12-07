@@ -1,0 +1,74 @@
+#DESC	1.2 * DESCRIPTOR INFORMATION ***********************
+DSRC	EXP
+BSEQ	BIG
+IKKF	REAL
+XTYP	IDX
+YTYP	NODATA
+ZTYP	NODATA
+IRFMT	D
+XPTS	4096
+XMIN	2500.000000
+XWID	1099.507500
+TITL	'reaction aliquot 30 dB'
+IRNAM	'Intensity'
+XNAM	'Field'
+IRUNI	''
+XUNI	'G'
+#SPL	1.2 * STANDARD PARAMETER LAYER
+OPER	xuser
+DATE	11/02/26
+TIME	14:20:00
+CMNT	''
+SAMP	''
+SFOR	''
+STAG	C
+EXPT	CW
+OXS1	IADC
+AXS1	B0VL
+AXS2	NONE
+AXS3	
+A1CT	0.304975
+A1SW	0.109951
+MWFQ	9.401498e+09
+MWPW	2.000000e-04
+AVGS	2
+RESO	er4122shqe
+SPTP	0.04096
+RCAG	63.00
+RCHM	1
+B0MA	6.000000e-04
+B0MF	1.000000e+05
+RCPH	0.0
+RCOF	0.0
+A1RS	4096
+RCTC	0.01024
+#DSL	1.0 * DEVICE SPECIFIC LAYER
+.DVC	acqStart, 1.0
+
+.DVC	fieldCtrl, 1.0
+CenterField	3049.75 G
+SweepWidth	1099.51 G
+
+.DVC	mwBridge, 1.0
+MWFreq	9.401498 GHz
+Power	0.20000 mW
+PowerAtten	30.00 dB
+
+.DVC	recorder, 1.0
+NbScansAcc	2
+NbScansDone	2
+ReplaceMode	Off
+
+.DVC	signalChannel, 1.0
+ConvTime	40.96 ms
+Harmonic	1
+ModFreq	100.00 kHz
+ModAmp	6.000 G
+Gain	63.00 dB
+TimeConst	10.24 ms
+
+.DVC	tempCtrl, 1.0
+Temperature	80.00 K
+
+*
+************************************************************

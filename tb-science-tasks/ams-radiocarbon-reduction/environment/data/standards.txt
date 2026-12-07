@@ -1,0 +1,4 @@
+# Reference materials on this wheel
+OxII (NIST SRM 4990C oxalic acid): F14C = 1.3407, delta13C = -17.8 per mil VPDB
+blank: phthalic anhydride, 14C-free (F14C = 0), combusted and graphitised with the samples
+all targets (standards, blanks and unknowns) went through the same combustion/hydrolysis and graphitisation line

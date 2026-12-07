@@ -1,0 +1,38 @@
+schema_version = "1.4"
+
+# Artifacts: files uploaded from the agent container to the verifier container.
+artifacts = ["/app/output/results.json", "/app/output/analyze.py"]
+
+[task]
+name = "turing/hplc-dad-coelution"
+description = "From raw diode-array HPLC chromatograms of standards, placebo, a resolution solution and sample injections, determine the assay of the active ingredient, the levels of two related substances and whether a third, co-eluting one is present, and deliver the analysis as a program that is also run on further sequences."
+version = "1.0.0"
+keywords = ["hplc", "diode-array-detection", "chemometrics", "co-elution", "impurity-quantitation", "pharmaceutical-analysis"]
+
+[metadata]
+domain = "physical-sciences"
+category = "chemistry"
+subcategory = "analytical-chemistry"
+reward_type = "binary"
+source = "Written by PhD annotators"
+public_overlap = "None"
+
+[verifier]
+timeout_sec = 4000
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[environment]
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "public"

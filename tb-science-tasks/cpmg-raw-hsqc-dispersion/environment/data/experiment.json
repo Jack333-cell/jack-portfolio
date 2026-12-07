@@ -1,0 +1,84 @@
+{
+  "nucleus": "15N",
+  "temperature_K": 298.0,
+  "constant_time_relaxation_s": 0.04,
+  "carrier_ppm": 118.0,
+  "fields": {
+    "600": {
+      "h1_larmor_MHz": 600.13,
+      "n15_larmor_MHz": 60.8124,
+      "pulse_180_us": 100.0,
+      "R1_per_s": 1.35
+    },
+    "800": {
+      "h1_larmor_MHz": 800.17,
+      "n15_larmor_MHz": 81.0832,
+      "pulse_180_us": 110.0,
+      "R1_per_s": 1.05
+    }
+  },
+  "axes": {
+    "h1_ppm": {
+      "start_ppm": 6.5,
+      "end_ppm": 10.0,
+      "points": 480
+    },
+    "n15_ppm": {
+      "start_ppm": 103.0,
+      "end_ppm": 134.0,
+      "points": 384
+    }
+  },
+  "sites": [
+    {
+      "site": "N1",
+      "major_state_n15_shift_ppm": 126.84,
+      "h1_shift_ppm": 8.632
+    },
+    {
+      "site": "N2",
+      "major_state_n15_shift_ppm": 110.27,
+      "h1_shift_ppm": 7.929
+    },
+    {
+      "site": "N3",
+      "major_state_n15_shift_ppm": 121.55,
+      "h1_shift_ppm": 8.318
+    },
+    {
+      "site": "N4",
+      "major_state_n15_shift_ppm": 130.62,
+      "h1_shift_ppm": 8.995
+    },
+    {
+      "site": "N5",
+      "major_state_n15_shift_ppm": 130.45,
+      "h1_shift_ppm": 9.045
+    },
+    {
+      "site": "N6",
+      "major_state_n15_shift_ppm": 107.38,
+      "h1_shift_ppm": 7.401
+    },
+    {
+      "site": "N7",
+      "major_state_n15_shift_ppm": 116.15,
+      "h1_shift_ppm": 8.87
+    },
+    {
+      "site": "N8",
+      "major_state_n15_shift_ppm": 123.9,
+      "h1_shift_ppm": 7.647
+    },
+    {
+      "site": "N9",
+      "major_state_n15_shift_ppm": 121.72,
+      "h1_shift_ppm": 8.309
+    },
+    {
+      "site": "N10",
+      "major_state_n15_shift_ppm": 105.24,
+      "h1_shift_ppm": 9.374
+    }
+  ]
+}

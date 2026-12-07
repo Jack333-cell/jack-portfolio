@@ -1,0 +1,5 @@
+# Electrical sensing zone counter, list-mode acquisition
+aperture_diameter_um = 100
+metered_volume_mL = 0.500
+pulse_threshold_mV = 12.0
+each event: start time of the threshold crossing (us), time above threshold (us), peak height (mV)

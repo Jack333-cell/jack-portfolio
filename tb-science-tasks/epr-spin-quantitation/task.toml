@@ -1,0 +1,36 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "turing/epr-spin-quantitation"
+description = "Quantify copper(II) in two coordination environments and the TEMPO radical in a frozen Cu/TEMPO oxidation aliquot from raw X-band CW-EPR spectra (Bruker BES3T) with a power series, a copper standard and a blank; deliver results and a program graded on held-out measurement sets."
+version = "1.0"
+keywords = ["EPR", "spin quantitation", "powder spectra", "microwave saturation", "copper(II)", "nitroxide", "Cu/TEMPO catalysis", "spin physics"]
+
+[metadata]
+domain = "physical-sciences"
+category = "chemistry"
+subcategory = "quantitative EPR spectroscopy of paramagnetic species (spin physics and catalysis chemistry)"
+reward_type = "binary"
+source = "original"
+public_overlap = "none"
+
+[environment]
+network_mode = "public"
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[verifier]
+timeout_sec = 13200
+network_mode = "no-network"
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096

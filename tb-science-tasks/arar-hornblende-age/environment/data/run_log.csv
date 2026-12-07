@@ -1,0 +1,92 @@
+analysis_id,file,kind,material,height_mm,extraction,temperature_C,inlet_time
+AN001,analyses/AN001.csv,air,air pipette x1,,pipette,,2026-08-06T01:08:35Z
+AN002,analyses/AN002.csv,air,air pipette x4,,pipette,,2026-08-06T01:36:15Z
+AN003,analyses/AN003.csv,air,air pipette x16,,pipette,,2026-08-06T02:06:14Z
+AN004,analyses/AN004.csv,blank,line blank,,laser,,2026-08-06T02:35:02Z
+AN005,analyses/AN005.csv,caf2,CaF2,34.6,laser,,2026-08-06T03:04:33Z
+AN006,analyses/AN006.csv,kglass,K-glass,34.5,laser,,2026-08-06T03:33:02Z
+AN007,analyses/AN007.csv,caf2,CaF2,34.6,laser,,2026-08-06T04:03:04Z
+AN008,analyses/AN008.csv,kglass,K-glass,34.5,laser,,2026-08-06T04:29:37Z
+AN009,analyses/AN009.csv,blank,line blank,,laser,,2026-08-06T04:57:40Z
+AN010,analyses/AN010.csv,caf2,CaF2,34.6,laser,,2026-08-06T05:24:32Z
+AN011,analyses/AN011.csv,kglass,K-glass,34.5,laser,,2026-08-06T05:51:58Z
+AN012,analyses/AN012.csv,blank,line blank,,laser,,2026-08-06T06:18:05Z
+AN013,analyses/AN013.csv,air,air pipette x1,,pipette,,2026-08-06T06:45:14Z
+AN014,analyses/AN014.csv,air,air pipette x4,,pipette,,2026-08-06T07:12:46Z
+AN015,analyses/AN015.csv,air,air pipette x16,,pipette,,2026-08-06T07:38:41Z
+AN016,analyses/AN016.csv,air,air pipette x1,,pipette,,2026-08-30T07:16:45Z
+AN017,analyses/AN017.csv,air,air pipette x4,,pipette,,2026-08-30T07:42:58Z
+AN018,analyses/AN018.csv,air,air pipette x16,,pipette,,2026-08-30T08:09:46Z
+AN019,analyses/AN019.csv,blank,line blank,,laser,,2026-08-30T08:34:49Z
+AN020,analyses/AN020.csv,monitor,FCs sanidine,40.0,laser,,2026-08-30T09:00:32Z
+AN021,analyses/AN021.csv,monitor,FCs sanidine,0.0,laser,,2026-08-30T09:26:11Z
+AN022,analyses/AN022.csv,monitor,FCs sanidine,50.0,laser,,2026-08-30T09:50:10Z
+AN023,analyses/AN023.csv,monitor,FCs sanidine,50.0,laser,,2026-08-30T10:13:17Z
+AN024,analyses/AN024.csv,monitor,FCs sanidine,30.0,laser,,2026-08-30T10:40:11Z
+AN025,analyses/AN025.csv,blank,line blank,,laser,,2026-08-30T11:06:07Z
+AN026,analyses/AN026.csv,monitor,FCs sanidine,20.0,laser,,2026-08-30T11:32:48Z
+AN027,analyses/AN027.csv,monitor,FCs sanidine,60.0,laser,,2026-08-30T11:57:56Z
+AN028,analyses/AN028.csv,air,air pipette x1,,pipette,,2026-08-30T12:23:54Z
+AN029,analyses/AN029.csv,monitor,FCs sanidine,20.0,laser,,2026-08-30T12:49:48Z
+AN030,analyses/AN030.csv,monitor,FCs sanidine,60.0,laser,,2026-08-30T13:16:19Z
+AN031,analyses/AN031.csv,monitor,FCs sanidine,40.0,laser,,2026-08-30T13:42:50Z
+AN032,analyses/AN032.csv,blank,line blank,,laser,,2026-08-30T14:09:30Z
+AN033,analyses/AN033.csv,monitor,FCs sanidine,0.0,laser,,2026-08-30T14:32:48Z
+AN034,analyses/AN034.csv,monitor,FCs sanidine,30.0,laser,,2026-08-30T14:58:23Z
+AN035,analyses/AN035.csv,monitor,FCs sanidine,60.0,laser,,2026-08-30T15:23:29Z
+AN036,analyses/AN036.csv,monitor,FCs sanidine,0.0,laser,,2026-08-30T15:50:23Z
+AN037,analyses/AN037.csv,air,air pipette x4,,pipette,,2026-08-30T16:14:57Z
+AN038,analyses/AN038.csv,monitor,FCs sanidine,30.0,laser,,2026-08-30T16:38:38Z
+AN039,analyses/AN039.csv,blank,line blank,,laser,,2026-08-30T17:04:57Z
+AN040,analyses/AN040.csv,monitor,FCs sanidine,40.0,laser,,2026-08-30T17:29:04Z
+AN041,analyses/AN041.csv,monitor,FCs sanidine,20.0,laser,,2026-08-30T17:55:52Z
+AN042,analyses/AN042.csv,monitor,FCs sanidine,10.0,laser,,2026-08-30T18:20:19Z
+AN043,analyses/AN043.csv,monitor,FCs sanidine,10.0,laser,,2026-08-30T18:47:02Z
+AN044,analyses/AN044.csv,monitor,FCs sanidine,10.0,laser,,2026-08-30T19:11:14Z
+AN045,analyses/AN045.csv,blank,line blank,,laser,,2026-08-30T19:36:32Z
+AN046,analyses/AN046.csv,monitor,FCs sanidine,40.0,laser,,2026-08-30T20:03:22Z
+AN047,analyses/AN047.csv,air,air pipette x16,,pipette,,2026-08-30T20:28:22Z
+AN048,analyses/AN048.csv,monitor,FCs sanidine,30.0,laser,,2026-08-30T20:53:47Z
+AN049,analyses/AN049.csv,monitor,FCs sanidine,10.0,laser,,2026-08-30T21:17:29Z
+AN050,analyses/AN050.csv,monitor,FCs sanidine,50.0,laser,,2026-08-30T21:40:42Z
+AN051,analyses/AN051.csv,monitor,FCs sanidine,0.0,laser,,2026-08-30T22:04:49Z
+AN052,analyses/AN052.csv,blank,line blank,,laser,,2026-08-30T22:28:38Z
+AN053,analyses/AN053.csv,monitor,FCs sanidine,50.0,laser,,2026-08-30T22:55:21Z
+AN054,analyses/AN054.csv,monitor,FCs sanidine,60.0,laser,,2026-08-30T23:22:10Z
+AN055,analyses/AN055.csv,monitor,FCs sanidine,20.0,laser,,2026-08-30T23:45:29Z
+AN056,analyses/AN056.csv,blank,line blank,,laser,,2026-08-31T00:10:03Z
+AN057,analyses/AN057.csv,air,air pipette x1,,pipette,,2026-08-31T00:34:02Z
+AN058,analyses/AN058.csv,air,air pipette x4,,pipette,,2026-08-31T00:58:53Z
+AN059,analyses/AN059.csv,air,air pipette x16,,pipette,,2026-08-31T01:25:48Z
+AN060,analyses/AN060.csv,air,air pipette x1,,pipette,,2026-09-23T04:13:33Z
+AN061,analyses/AN061.csv,air,air pipette x4,,pipette,,2026-09-23T04:55:09Z
+AN062,analyses/AN062.csv,air,air pipette x16,,pipette,,2026-09-23T05:37:55Z
+AN063,analyses/AN063.csv,blank,furnace blank,,furnace,700,2026-09-23T06:18:46Z
+AN064,analyses/AN064.csv,blank,furnace blank,,furnace,1000,2026-09-23T06:57:41Z
+AN065,analyses/AN065.csv,blank,furnace blank,,furnace,1200,2026-09-23T07:34:38Z
+AN066,analyses/AN066.csv,blank,furnace blank,,furnace,1450,2026-09-23T08:14:27Z
+AN067,analyses/AN067.csv,unknown,hornblende HB-7,33.9,furnace,650,2026-09-23T08:56:34Z
+AN068,analyses/AN068.csv,unknown,hornblende HB-7,33.9,furnace,750,2026-09-23T09:37:13Z
+AN069,analyses/AN069.csv,unknown,hornblende HB-7,33.9,furnace,830,2026-09-23T10:18:50Z
+AN070,analyses/AN070.csv,air,air pipette x1,,pipette,,2026-09-23T10:58:41Z
+AN071,analyses/AN071.csv,unknown,hornblende HB-7,33.9,furnace,890,2026-09-23T11:39:02Z
+AN072,analyses/AN072.csv,unknown,hornblende HB-7,33.9,furnace,940,2026-09-23T12:19:06Z
+AN073,analyses/AN073.csv,unknown,hornblende HB-7,33.9,furnace,980,2026-09-23T12:59:37Z
+AN074,analyses/AN074.csv,air,air pipette x4,,pipette,,2026-09-23T13:38:09Z
+AN075,analyses/AN075.csv,unknown,hornblende HB-7,33.9,furnace,1010,2026-09-23T14:17:02Z
+AN076,analyses/AN076.csv,unknown,hornblende HB-7,33.9,furnace,1040,2026-09-23T14:59:32Z
+AN077,analyses/AN077.csv,unknown,hornblende HB-7,33.9,furnace,1070,2026-09-23T15:37:07Z
+AN078,analyses/AN078.csv,air,air pipette x16,,pipette,,2026-09-23T16:16:29Z
+AN079,analyses/AN079.csv,unknown,hornblende HB-7,33.9,furnace,1100,2026-09-23T16:59:29Z
+AN080,analyses/AN080.csv,unknown,hornblende HB-7,33.9,furnace,1140,2026-09-23T17:41:13Z
+AN081,analyses/AN081.csv,unknown,hornblende HB-7,33.9,furnace,1200,2026-09-23T18:23:46Z
+AN082,analyses/AN082.csv,air,air pipette x1,,pipette,,2026-09-23T19:01:40Z
+AN083,analyses/AN083.csv,unknown,hornblende HB-7,33.9,furnace,1300,2026-09-23T19:40:23Z
+AN084,analyses/AN084.csv,unknown,hornblende HB-7,33.9,furnace,1450,2026-09-23T20:20:59Z
+AN085,analyses/AN085.csv,blank,furnace blank,,furnace,1450,2026-09-23T20:59:28Z
+AN086,analyses/AN086.csv,blank,furnace blank,,furnace,1200,2026-09-23T21:40:21Z
+AN087,analyses/AN087.csv,blank,furnace blank,,furnace,1000,2026-09-23T22:18:35Z
+AN088,analyses/AN088.csv,blank,furnace blank,,furnace,700,2026-09-23T22:56:50Z
+AN089,analyses/AN089.csv,air,air pipette x1,,pipette,,2026-09-23T23:39:50Z
+AN090,analyses/AN090.csv,air,air pipette x4,,pipette,,2026-09-24T00:22:25Z
+AN091,analyses/AN091.csv,air,air pipette x16,,pipette,,2026-09-24T01:04:42Z

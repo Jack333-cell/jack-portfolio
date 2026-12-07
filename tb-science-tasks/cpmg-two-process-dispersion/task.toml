@@ -1,0 +1,38 @@
+schema_version = "1.4"
+
+# Artifacts: files uploaded from the agent container to the verifier container.
+artifacts = ["/root/results/exchange_processes.json"]
+
+[task]
+name = "turing/cpmg-two-process-dispersion"
+description = "Find which 15N sites of a protein domain undergo conformational exchange, how many independent exchange processes there are and which sites belong to each, and determine each process kinetics and the per-site shift differences from two-field CPMG relaxation dispersion with finite off-resonance pulses."
+version = "1.0.0"
+keywords = ["nmr", "relaxation-dispersion", "cpmg", "chemical-exchange", "bloch-mcconnell", "model-selection"]
+
+[metadata]
+domain = "physical-sciences"
+category = "chemistry"
+subcategory = "nmr-spectroscopy"
+reward_type = "binary"
+source = "Written by PhD annotators"
+public_overlap = "None"
+
+[verifier]
+timeout_sec = 600
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[environment]
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "public"

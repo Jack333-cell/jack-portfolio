@@ -1,0 +1,13 @@
+# Mixed-nuclide standard solution, 1.000 L in a Marinelli beaker of the sample type (water matrix, same fill volume as the samples)
+# Reference date: 2026-07-01 12:00 (UTC)
+# nuclide  activity_Bq  rel_std_unc_percent (k=1)
+Am-241       3100.0   1.2
+Cd-109      21000.0   1.2
+Co-57         900.0   1.2
+Ce-139       1100.0   1.2
+Hg-203       3600.0   1.2
+Sn-113       2300.0   1.2
+Sr-85        3000.0   1.2
+Cs-137       1800.0   1.2
+Y-88         3400.0   1.2
+Co-60        1900.0   1.2

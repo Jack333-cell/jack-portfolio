@@ -1,0 +1,24 @@
+{
+  "irradiation_segments": [
+    {
+      "start": "2026-07-25T13:00:00Z",
+      "end": "2026-07-25T19:27:32Z",
+      "relative_power": 1.0
+    },
+    {
+      "start": "2026-07-27T03:21:20Z",
+      "end": "2026-07-27T13:23:58Z",
+      "relative_power": 1.0604
+    }
+  ],
+  "can": "single aluminium can, all packages on its axis; height_mm is the height of a package above the can floor",
+  "monitor_heights_mm": [
+    0.0,
+    10.0,
+    20.0,
+    30.0,
+    40.0,
+    50.0,
+    60.0
+  ]
+}

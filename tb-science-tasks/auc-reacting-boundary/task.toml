@@ -1,0 +1,38 @@
+schema_version = "1.4"
+
+# Artifacts: files uploaded from the agent container to the verifier container.
+artifacts = ["/app/output/results.json"]
+
+[task]
+name = "turing/auc-reacting-boundary"
+description = "Literature-grounded sedimentation-velocity AUC analysis of computationally reconstructed interference scans: infer self-association stoichiometry, equilibrium/kinetic constants, hydrodynamic non-ideality, non-participating material, loading and meniscus."
+version = "1.0.0"
+keywords = ["analytical-ultracentrifugation", "sedimentation-velocity", "lamm-equation", "self-association", "reaction-kinetics", "biophysics"]
+
+[metadata]
+domain = "physical-sciences"
+category = "chemistry"
+subcategory = "biophysical-chemistry"
+reward_type = "binary"
+source = "Written by PhD annotators"
+public_overlap = "None"
+
+[verifier]
+timeout_sec = 600
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+
+[agent]
+timeout_sec = 18000
+network_mode = "public"
+
+[environment]
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "public"

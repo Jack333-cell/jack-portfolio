@@ -1,0 +1,112 @@
+{
+  "injection_volume_uL": 5.0,
+  "sample_solution": "one preparation, nominal 0.5000 mg/mL of A at 100 % of label claim",
+  "nominal_A_mg_per_mL": 0.5,
+  "placebo_solution": "excipients at the same concentration as in the sample solution, no A, B, C, D",
+  "sequence": [
+    {
+      "injection": 1,
+      "file": "blank.csv",
+      "type": "blank"
+    },
+    {
+      "injection": 2,
+      "file": "placebo.csv",
+      "type": "placebo"
+    },
+    {
+      "injection": 3,
+      "file": "sst_resolution.csv",
+      "type": "system_suitability",
+      "concentrations_mg_per_mL": {
+        "A": 0.5006,
+        "B": 0.002502,
+        "C": 0.002494,
+        "D": 0.002511
+      }
+    },
+    {
+      "injection": 4,
+      "file": "std_A_050.csv",
+      "type": "standard",
+      "compound": "A",
+      "concentration_mg_per_mL": 0.2504
+    },
+    {
+      "injection": 5,
+      "file": "std_A_100.csv",
+      "type": "standard",
+      "compound": "A",
+      "concentration_mg_per_mL": 0.5011
+    },
+    {
+      "injection": 6,
+      "file": "std_A_120.csv",
+      "type": "standard",
+      "compound": "A",
+      "concentration_mg_per_mL": 0.6008
+    },
+    {
+      "injection": 7,
+      "file": "std_B_low.csv",
+      "type": "standard",
+      "compound": "B",
+      "concentration_mg_per_mL": 0.000502
+    },
+    {
+      "injection": 8,
+      "file": "std_B_high.csv",
+      "type": "standard",
+      "compound": "B",
+      "concentration_mg_per_mL": 0.002497
+    },
+    {
+      "injection": 9,
+      "file": "std_C_low.csv",
+      "type": "standard",
+      "compound": "C",
+      "concentration_mg_per_mL": 0.000498
+    },
+    {
+      "injection": 10,
+      "file": "std_C_high.csv",
+      "type": "standard",
+      "compound": "C",
+      "concentration_mg_per_mL": 0.002508
+    },
+    {
+      "injection": 11,
+      "file": "std_D_low.csv",
+      "type": "standard",
+      "compound": "D",
+      "concentration_mg_per_mL": 0.000503
+    },
+    {
+      "injection": 12,
+      "file": "std_D_high.csv",
+      "type": "standard",
+      "compound": "D",
+      "concentration_mg_per_mL": 0.002494
+    },
+    {
+      "injection": 13,
+      "file": "sample_1.csv",
+      "type": "sample"
+    },
+    {
+      "injection": 14,
+      "file": "sample_2.csv",
+      "type": "sample"
+    },
+    {
+      "injection": 15,
+      "file": "sample_3.csv",
+      "type": "sample"
+    },
+    {
+      "injection": 16,
+      "file": "blank_end.csv",
+      "type": "blank"
+    }
+  ]
+}

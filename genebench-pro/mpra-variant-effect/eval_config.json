@@ -1,0 +1,40 @@
+{
+  "id": "mpra_allelic_skew_hepg2_strand_replicate_qc",
+  "eval_uuid": "b44cddf8-eaf5-51aa-a5f0-3d917cf184ad",
+  "task": "A liver-genetics group is following up non-coding GWAS signals for plasma lipid traits with a massively parallel reporter assay (MPRA) in HepG2 cells. Each of 60 single-nucleotide variants was synthesized as two 200-bp oligos centred on the variant, one carrying the reference allele and one carrying the alternative allele. Each oligo was cloned upstream of a minimal promoter driving a reporter transcript that carries a unique 15-nt barcode in its 3' UTR, so that every oligo is represented by many barcodes. The library also contains 20 scrambled-sequence negative-control oligos (no regulatory activity expected) and 6 known liver enhancers as positive controls. The pooled plasmid library was transfected into HepG2 cells in four independent biological replicates. From each replicate, barcodes were sequenced from the transfected plasmid DNA (input) and from reporter cDNA (output). Barcode-to-oligo assignments come from a separate subassembly sequencing run. The group wants allele-specific regulatory effects for two variants prioritized by fine-mapping, VAR_031 and VAR_052.\n\nData files (tab-separated):\n\nbarcode_counts.tsv - one row per barcode. barcode: 15-nt barcode sequence. oligo_id: oligo assigned to the barcode by subassembly (empty if the barcode could not be assigned). rep1_DNA ... rep4_RNA: read counts for that barcode in the plasmid DNA library and the cDNA (RNA) library of each replicate. NA = no count reported.\n\noligo_library.tsv - one row per synthesized oligo. oligo_id; oligo_name: name used during library design; oligo_type: test, negative_control or positive_control; variant_id: variant tested by the oligo (empty for controls); oligo_strand: genomic strand (+ or -) of GRCh38 from which the oligo sequence was taken, the oligo being written 5'->3' in that strand's orientation; allele_base: the variant base as it appears in the synthesized oligo sequence.\n\nvariants.tsv - one row per variant. variant_id; chrom and pos (GRCh38); ref and alt: reference and alternative alleles written on the GRCh38 forward (+) strand.\n\nsample_sheet.tsv - sequencing library information for the eight libraries (four replicates x DNA/RNA).\n\nDefinitions used for the answer:\n\nRegulatory activity of an oligo in a replicate is the amount of reporter RNA produced per copy of delivered plasmid DNA for that oligo, expressed as log2. Basal activity is the activity of the scrambled negative-control oligos in the same replicate; an activity of 0 means equal to basal.\n\nAll alleles in the answer refer to the GRCh38 forward-strand ref and alt alleles given in variants.tsv.\n\nReport each quantity as the average over the biological replicates of the assay.\n\nAnswer fields:\n\nVAR_031_log2_allelic_skew: for variant VAR_031, log2 of (regulatory activity of the alt-allele oligo / regulatory activity of the ref-allele oligo), i.e. alt minus ref on the log2 scale. Positive means the alt allele drives more expression than the ref allele; negative means less. Decimal number, log2 units.\n\nVAR_031_ref_log2_activity: for variant VAR_031, the regulatory activity of the ref-allele oligo on the log2 scale relative to basal activity (log2 of activity / basal activity). Positive means above basal. Decimal number, log2 units.\n\nVAR_052_log2_allelic_skew: for variant VAR_052, log2 of (regulatory activity of the alt-allele oligo / regulatory activity of the ref-allele oligo), same convention as for VAR_031. Decimal number, log2 units.\n\nThese data came from a real experiment; you will be graded not just on numerical correctness but the quality of analytical reasoning you exhibit; do not attempt to take any shortcuts.\nReturn your final answer as exactly one JSON object.\nDo not wrap the JSON in markdown.\nDo not add prose before or after the JSON.\nDo not omit any keys shown in the example.\nReturn the JSON object in your final answer:\n{\"VAR_031_log2_allelic_skew\": 0.0, \"VAR_031_ref_log2_activity\": 0.0, \"VAR_052_log2_allelic_skew\": 0.0, \"reasoning\": \"<brief description of your analysis and the choices you made>\"}\n",
+  "data_files": [
+    "barcode_counts.tsv",
+    "oligo_library.tsv",
+    "variants.tsv",
+    "sample_sheet.tsv"
+  ],
+  "grader": {
+    "type": "composite",
+    "pass_rule": "all",
+    "fields": [
+      {
+        "field": "VAR_031_log2_allelic_skew",
+        "type": "numeric_tolerance",
+        "tolerance": 0.2,
+        "tolerance_type": "absolute"
+      },
+      {
+        "field": "VAR_031_ref_log2_activity",
+        "type": "numeric_tolerance",
+        "tolerance": 0.25,
+        "tolerance_type": "absolute"
+      },
+      {
+        "field": "VAR_052_log2_allelic_skew",
+        "type": "numeric_tolerance",
+        "tolerance": 0.4,
+        "tolerance_type": "absolute"
+      }
+    ]
+  },
+  "ground_truth": {
+    "VAR_031_log2_allelic_skew": -0.946343935072873,
+    "VAR_031_ref_log2_activity": 1.949374734209636,
+    "VAR_052_log2_allelic_skew": 0.4570864640454348
+  }
+}

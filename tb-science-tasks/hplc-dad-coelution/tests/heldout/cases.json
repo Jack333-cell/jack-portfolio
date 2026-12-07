@@ -1,0 +1,5 @@
+{
+  "H1": {"seed": 7311, "truth": {"assay_A_percent": 99.41, "B_percent": 0.283, "C_percent": 0.251, "D_percent": 0.052}},
+  "H2": {"seed": 7312, "truth": {"assay_A_percent": 97.86, "B_percent": 0.402, "C_percent": 0.168, "D_percent": 0.0}},
+  "H3": {"seed": 7313, "truth": {"assay_A_percent": 100.37, "B_percent": 0.319, "C_percent": 0.236, "D_percent": 0.047}}
+}

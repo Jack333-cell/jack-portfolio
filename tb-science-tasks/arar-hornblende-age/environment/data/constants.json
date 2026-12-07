@@ -1,0 +1,16 @@
+{
+  "lambda_40K_total_per_yr": 5.463e-10,
+  "monitor_material": "FCs sanidine",
+  "monitor_age_Ma": 28.201,
+  "half_life_37Ar_days": 34.95,
+  "half_life_39Ar_years": 269.0,
+  "atmospheric_40Ar_36Ar": 298.56,
+  "atmospheric_38Ar_36Ar": 0.1885,
+  "isotope_mass_u": {
+    "Ar36": 35.9675451,
+    "Ar37": 36.9667759,
+    "Ar38": 37.9627322,
+    "Ar39": 38.964313,
+    "Ar40": 39.9623831
+  }
+}

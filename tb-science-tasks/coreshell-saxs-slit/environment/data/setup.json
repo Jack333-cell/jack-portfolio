@@ -1,0 +1,28 @@
+{
+  "wavelength_nm": 0.15418,
+  "sample_to_detector_mm": 264.0,
+  "slit_profile_at_detector": {
+    "shape": "symmetric trapezoid",
+    "top_half_length_mm": 5.0,
+    "base_half_length_mm": 9.0
+  },
+  "exposure_s": {
+    "sample": 1800.0,
+    "solvent": 1800.0,
+    "water": 3600.0,
+    "empty": 1800.0
+  },
+  "transmission": {
+    "sample": 0.2715,
+    "solvent": 0.3012,
+    "water": 0.2486,
+    "empty": 0.8603
+  },
+  "water_absolute_intensity_per_cm": 0.01632,
+  "sld_units": "1e-6 per A^2",
+  "sld": {
+    "core": 18.6,
+    "shell": 10.6,
+    "solvent": 7.9
+  }
+}

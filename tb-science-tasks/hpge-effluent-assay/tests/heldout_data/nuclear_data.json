@@ -1,0 +1,277 @@
+{
+ "_comment": [
+  "Decay data for the nuclides in the calibration standard and expected in the samples.",
+  "feeding_percent: population of each level by the parent decay (beta or electron capture) per 100 decays.",
+  "transitions: from/to level, photon energy, photon emission probability per 100 decays of the parent (gamma_per_100_decays) and total transition probability per 100 decays including internal conversion (transition_per_100_decays); a level de-excites through its listed transitions in proportion to transition_per_100_decays.",
+  "Transitions below 40 keV, conversion electrons and x-rays produce no counts behind the 1 mm copper absorber and are not listed (Co-57: the 14.4 keV level is treated as terminal).",
+  "Half-lives in days. Values: DDEP/LNHB recommended data and ENSDF."
+ ],
+ "Am-241": {
+  "half_life_days": 158003.77572,
+  "feeding_percent": {
+   "59.541": 100.0
+  },
+  "transitions": [
+   {
+    "from_keV": 59.541,
+    "to_keV": 0,
+    "gamma_keV": 59.5409,
+    "gamma_per_100_decays": 35.92,
+    "transition_per_100_decays": 100.0
+   }
+  ]
+ },
+ "Cd-109": {
+  "half_life_days": 461.9,
+  "feeding_percent": {
+   "88.034": 100.0
+  },
+  "transitions": [
+   {
+    "from_keV": 88.034,
+    "to_keV": 0,
+    "gamma_keV": 88.0336,
+    "gamma_per_100_decays": 3.644,
+    "transition_per_100_decays": 100.0
+   }
+  ]
+ },
+ "Co-57": {
+  "half_life_days": 271.74,
+  "feeding_percent": {
+   "136.474": 99.8
+  },
+  "transitions": [
+   {
+    "from_keV": 136.474,
+    "to_keV": 14.413,
+    "gamma_keV": 122.0607,
+    "gamma_per_100_decays": 85.6,
+    "transition_per_100_decays": 87.3
+   },
+   {
+    "from_keV": 136.474,
+    "to_keV": 0,
+    "gamma_keV": 136.4736,
+    "gamma_per_100_decays": 10.68,
+    "transition_per_100_decays": 12.3
+   }
+  ]
+ },
+ "Ce-139": {
+  "half_life_days": 137.641,
+  "feeding_percent": {
+   "165.858": 100.0
+  },
+  "transitions": [
+   {
+    "from_keV": 165.858,
+    "to_keV": 0,
+    "gamma_keV": 165.8575,
+    "gamma_per_100_decays": 79.9,
+    "transition_per_100_decays": 100.0
+   }
+  ]
+ },
+ "Hg-203": {
+  "half_life_days": 46.594,
+  "feeding_percent": {
+   "279.195": 100.0
+  },
+  "transitions": [
+   {
+    "from_keV": 279.195,
+    "to_keV": 0,
+    "gamma_keV": 279.1952,
+    "gamma_per_100_decays": 81.56,
+    "transition_per_100_decays": 100.0
+   }
+  ]
+ },
+ "Sn-113": {
+  "half_life_days": 115.09,
+  "feeding_percent": {
+   "391.698": 100.0
+  },
+  "transitions": [
+   {
+    "from_keV": 391.698,
+    "to_keV": 0,
+    "gamma_keV": 391.698,
+    "gamma_per_100_decays": 64.97,
+    "transition_per_100_decays": 100.0
+   }
+  ]
+ },
+ "Sr-85": {
+  "half_life_days": 64.849,
+  "feeding_percent": {
+   "514.005": 100.0
+  },
+  "transitions": [
+   {
+    "from_keV": 514.005,
+    "to_keV": 0,
+    "gamma_keV": 514.0048,
+    "gamma_per_100_decays": 98.5,
+    "transition_per_100_decays": 100.0
+   }
+  ]
+ },
+ "Cs-137": {
+  "half_life_days": 10986.485376,
+  "feeding_percent": {
+   "661.657": 94.4
+  },
+  "transitions": [
+   {
+    "from_keV": 661.657,
+    "to_keV": 0,
+    "gamma_keV": 661.657,
+    "gamma_per_100_decays": 85.1,
+    "transition_per_100_decays": 94.4
+   }
+  ]
+ },
+ "Y-88": {
+  "half_life_days": 106.626,
+  "feeding_percent": {
+   "2734.000": 94.4,
+   "1836.063": 5.5
+  },
+  "transitions": [
+   {
+    "from_keV": 2734.0,
+    "to_keV": 1836.063,
+    "gamma_keV": 898.042,
+    "gamma_per_100_decays": 93.7,
+    "transition_per_100_decays": 93.7
+   },
+   {
+    "from_keV": 2734.0,
+    "to_keV": 0,
+    "gamma_keV": 2734.0,
+    "gamma_per_100_decays": 0.71,
+    "transition_per_100_decays": 0.71
+   },
+   {
+    "from_keV": 1836.063,
+    "to_keV": 0,
+    "gamma_keV": 1836.063,
+    "gamma_per_100_decays": 99.2,
+    "transition_per_100_decays": 99.2
+   }
+  ]
+ },
+ "Co-60": {
+  "half_life_days": 1925.30120886,
+  "feeding_percent": {
+   "2505.753": 99.88,
+   "1332.508": 0.12
+  },
+  "transitions": [
+   {
+    "from_keV": 2505.753,
+    "to_keV": 1332.508,
+    "gamma_keV": 1173.228,
+    "gamma_per_100_decays": 99.85,
+    "transition_per_100_decays": 99.85
+   },
+   {
+    "from_keV": 1332.508,
+    "to_keV": 0,
+    "gamma_keV": 1332.492,
+    "gamma_per_100_decays": 99.9826,
+    "transition_per_100_decays": 99.9826
+   }
+  ]
+ },
+ "Mn-54": {
+  "half_life_days": 312.19,
+  "feeding_percent": {
+   "834.855": 100.0
+  },
+  "transitions": [
+   {
+    "from_keV": 834.855,
+    "to_keV": 0,
+    "gamma_keV": 834.848,
+    "gamma_per_100_decays": 99.976,
+    "transition_per_100_decays": 99.976
+   }
+  ]
+ },
+ "Cs-134": {
+  "half_life_days": 754.29819144,
+  "feeding_percent": {
+   "1400.587": 70.27,
+   "1969.887": 27.28,
+   "1643.333": 2.45
+  },
+  "transitions": [
+   {
+    "from_keV": 1969.887,
+    "to_keV": 1400.587,
+    "gamma_keV": 569.331,
+    "gamma_per_100_decays": 15.37,
+    "transition_per_100_decays": 15.37
+   },
+   {
+    "from_keV": 1969.887,
+    "to_keV": 1167.968,
+    "gamma_keV": 801.953,
+    "gamma_per_100_decays": 8.69,
+    "transition_per_100_decays": 8.69
+   },
+   {
+    "from_keV": 1969.887,
+    "to_keV": 604.721,
+    "gamma_keV": 1365.185,
+    "gamma_per_100_decays": 3.017,
+    "transition_per_100_decays": 3.017
+   },
+   {
+    "from_keV": 1643.333,
+    "to_keV": 1167.968,
+    "gamma_keV": 475.365,
+    "gamma_per_100_decays": 1.479,
+    "transition_per_100_decays": 1.479
+   },
+   {
+    "from_keV": 1643.333,
+    "to_keV": 604.721,
+    "gamma_keV": 1038.61,
+    "gamma_per_100_decays": 0.99,
+    "transition_per_100_decays": 0.99
+   },
+   {
+    "from_keV": 1400.587,
+    "to_keV": 604.721,
+    "gamma_keV": 795.864,
+    "gamma_per_100_decays": 85.46,
+    "transition_per_100_decays": 85.46
+   },
+   {
+    "from_keV": 1167.968,
+    "to_keV": 604.721,
+    "gamma_keV": 563.246,
+    "gamma_per_100_decays": 8.34,
+    "transition_per_100_decays": 8.34
+   },
+   {
+    "from_keV": 1167.968,
+    "to_keV": 0,
+    "gamma_keV": 1167.968,
+    "gamma_per_100_decays": 1.79,
+    "transition_per_100_decays": 1.79
+   },
+   {
+    "from_keV": 604.721,
+    "to_keV": 0,
+    "gamma_keV": 604.721,
+    "gamma_per_100_decays": 97.62,
+    "transition_per_100_decays": 97.62
+   }
+  ]
+ }
+}
